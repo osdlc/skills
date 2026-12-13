@@ -178,7 +178,7 @@ state script" in [[../pr-review/references/pr-state.md|pr-state]] says when to a
 sha is the full 40-character one. For a thread with a finding marker, the
 reply on the thread and the state ref say the same thing, and both are
 written. The state script is `scripts/review-state.mjs` in the sibling skill folder named `pr-review`, or
-`craft-pr-review` where skill folders carry a plugin prefix (never `sdlc-pr-review`). Call it as
+`craft-pr-review` where skill folders carry the plugin prefix. Call it as
 `node <pr-review-dir>/scripts/review-state.mjs`. If the script cannot be found,
 reply on the thread anyway and say in the report that the state ref was
 not updated.
