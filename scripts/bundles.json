@@ -1,0 +1,8 @@
+[
+  {
+    "package": "@osdlc/code-stats",
+    "entry": "scripts/entries/code-stats.ts",
+    "out": "marketplaces/osdlc/plugins/craft/skills/pr-stats/scripts/code-stats.mjs",
+    "external": ["@osdlc/system-model"]
+  }
+]
