@@ -1,8 +1,6 @@
 # Channels
 
-What each way of installing the app needs, in the order to add them. The worked example is
-`osdlc/sitroom`: `.github/workflows/release.yml`, `scripts/crates.sh`, `site/public/install.sh`
-and `docs/releasing.md`.
+What each way of installing the app needs, in the order to add them.
 
 Contents:
 
@@ -81,7 +79,7 @@ One workflow, triggered by a `v*` tag, with a manual run that is a dry run.
 ## Install script
 
 `curl -fsSL https://<site>/install.sh | sh`, served from the site (`public/install.sh`) and
-attached to each release. The sitroom script is the template.
+attached to each release. The script must do the following.
 
 - POSIX `sh`, `set -eu`; runs under dash.
 - `curl` or `wget`; `sha256sum` or `shasum -a 256`.

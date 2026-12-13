@@ -1,6 +1,6 @@
 # Rust
 
-Cargo facts for steps 4 to 7. The worked example is `osdlc/sitroom`'s `scripts/crates.sh`.
+Cargo facts for steps 4 to 7.
 
 ## What a published crate can see
 
