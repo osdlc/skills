@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+# Run the pinned skillwright CLI with the given arguments.
+#
+# skillwright is developed in osdlc/skillwright. This repository builds its
+# plugin packs with it, so every caller, CI and the publish workflow included,
+# runs this script rather than a binary on PATH: one pinned version builds
+# every pack.
+#
+# The first run for a pin downloads that release's prebuilt binary from
+# GitHub, checks it against the checksum pinned below, and installs it into a
+# per-pin directory under the user cache. Later runs reuse that binary.
+#
+# Overrides:
+#   SKILLWRIGHT_BIN           run this binary instead, such as a local build.
+#   SKILLWRIGHT_INSTALL_ROOT  cache directory to use instead; the pin is a subdirectory of it.
+#
+# To move the pin, set SKILLWRIGHT_VERSION and copy the four checksums from
+# that release's SHA256SUMS.
+set -euo pipefail
+
+SKILLWRIGHT_VERSION=0.12.3
+
+if [[ -n "${SKILLWRIGHT_BIN:-}" ]]; then
+  exec "$SKILLWRIGHT_BIN" "$@"
+fi
+
+root="${SKILLWRIGHT_INSTALL_ROOT:-${XDG_CACHE_HOME:-$HOME/.cache}/osdlc-skills/skillwright}/$SKILLWRIGHT_VERSION"
+bin="$root/bin/skillwright"
+
+if [[ ! -x "$bin" ]]; then
+  case "$(uname -s)-$(uname -m)" in
+    MINGW* | MSYS* | CYGWIN*)
+      echo "skillwright: Windows is not supported by this wrapper (no Windows release asset); set SKILLWRIGHT_BIN to a skillwright binary" >&2
+      exit 1
+      ;;
+    Darwin-arm64) target=aarch64-apple-darwin
+      sha=eeffa2868f7b6ff1adbf4b0e06fbb2d7438633b1578513c8f8a8c14b8c1a73c7 ;;
+    Darwin-x86_64) target=x86_64-apple-darwin
+      sha=05cfa1a258b3504822d36af850e1edb7dcef31320baaab91c1c31e17004f9fae ;;
+    Linux-x86_64) target=x86_64-unknown-linux-musl
+      sha=3067e9aacef2bf126969d4073d5d1d44527fc7e8915992b4c0c3f661903b9a70 ;;
+    Linux-aarch64 | Linux-arm64) target=aarch64-unknown-linux-musl
+      sha=961812f87b823736947f3ff37c3ab60fc948d1a9745813a3c8c2edb2de11c6c1 ;;
+    *)
+      echo "skillwright: no prebuilt binary for $(uname -s) $(uname -m); set SKILLWRIGHT_BIN" >&2
+      exit 1
+      ;;
+  esac
+  asset="skillwright-$SKILLWRIGHT_VERSION-$target"
+  url="https://github.com/osdlc/skillwright/releases/download/skillwright/v$SKILLWRIGHT_VERSION/$asset"
+  echo "skillwright: installing $SKILLWRIGHT_VERSION into $root (once per pin)" >&2
+  mkdir -p "$root/bin"
+  tmp="$(mktemp "$root/bin/.skillwright.XXXXXX")"
+  trap 'rm -f "$tmp"' EXIT
+  curl -fsSL --retry 3 -o "$tmp" "$url"
+  if command -v sha256sum >/dev/null 2>&1; then
+    got="$(sha256sum "$tmp" | cut -d' ' -f1)"
+  else
+    got="$(shasum -a 256 "$tmp" | cut -d' ' -f1)"
+  fi
+  if [[ "$got" != "$sha" ]]; then
+    echo "skillwright: checksum mismatch for $asset: expected $sha, got $got" >&2
+    exit 1
+  fi
+  chmod 755 "$tmp"
+  mv "$tmp" "$bin"
+  trap - EXIT
+fi
+
+exec "$bin" "$@"
