@@ -1,0 +1,51 @@
+---
+description: Answer one question with sourced findings in a time box, searching the repo before the web, and end with findings, open points and a recommendation. Use when a decision or capability needs facts first.
+allowed-tools:
+  - Read
+  - Glob
+  - Grep
+  - WebSearch
+  - WebFetch
+  - Write
+---
+
+# /[[research]]
+
+Usage:
+
+- `/[[research]] <question>` researches one question with a default time box of one session.
+- `/[[research]] <question> --sources repo` stays inside the repo.
+
+Scope: one question, answered with cited findings. Not in scope: deciding (that is
+`/[[decision-make]]`), or building anything.
+
+Inputs: the question in one sentence, and the time box. Output: a research note with the
+question, the sources, the findings, the open points, and one recommendation.
+
+## Steps
+
+1. Rewrite the question until it has one answerable subject. Write down what would count as
+   answered.
+2. Search the repo first: decisions, standards, references, notes, and code. Record each hit as
+   a source with one line on what it settles or rules out.
+3. Search outside only for what the repo could not answer. Prefer primary sources: specs,
+   source code, official docs. Record the URL and the date read.
+4. Write the findings as short statements, each pointing at its source. Mark a finding
+   verified when you read or ran it, inferred when you did not.
+5. List what stays open and what it would take to close it.
+6. Give one recommendation in two sentences, and stop when the time box ends even if points
+   stay open.
+
+## Grading
+
+- The question is one sentence and says what counts as answered.
+- Every finding points at a source, and every source says what it settled.
+- Verified and inferred findings are marked apart.
+- The note ends with open points and exactly one recommendation.
+- The time box was kept.
+
+## Test environment
+
+A scratch repo with two decisions that disagree on a point. Ask the question that exposes the
+disagreement, with a short time box, and check that both decisions appear as sources and the
+open point names the disagreement.
