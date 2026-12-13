@@ -1,9 +1,8 @@
 # The conformance suite
 
 What the structure check holds a family to, when the repo has no standard of its own for twin
-libraries. It is the layout `@osdlc/conformance-suites` checks
-(<https://www.npmjs.com/package/@osdlc/conformance-suites>); osdlc's S-conformance-suites standard
-is the full statement.
+libraries. One tool that checks this layout is `@osdlc/conformance-suites`
+(<https://www.npmjs.com/package/@osdlc/conformance-suites>). The skill does not need it.
 
 ## Layout
 

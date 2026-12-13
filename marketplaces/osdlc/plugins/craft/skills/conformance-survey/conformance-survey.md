@@ -51,18 +51,17 @@ flowchart TD
 
 A family shares one conformance suite: cases of `{ name, input, expect | error }` that every
 implementation runs, with expected values written only by the reference implementation's generator.
-[references/suite.md](references/suite.md) states the layout and format. A repo that lays its
-families out this way checks them with `@osdlc/conformance-suites`, which step 1 offers to set up
-where it suits; a repo with its own standard for twin libraries uses that, and this skill holds the
-family to it.
+[references/suite.md](references/suite.md) states a default layout and format. A repo with its own
+standard for twin libraries uses that, and this skill holds the family to it. A checker for the
+default layout is optional; step 1 offers one only where it suits.
 
 ## Steps
 
 1. **Set up.** Branch from an up-to-date main in its own worktree, find both implementations, the
    suite or fixtures they share and the reference, and run both test suites once so every later
-   failure is one you caused. Offer to set up `@osdlc/conformance-suites` only when
-   [references/checker-setup.md](references/checker-setup.md) says it suits the repo, and do it only
-   on a yes.
+   failure is one you caused. If the repo has no conformance checker, you can offer one, such as
+   `@osdlc/conformance-suites`, only when [references/checker-setup.md](references/checker-setup.md)
+   says it suits the repo, and set it up only on a yes.
 2. **Map the public API.** List every public item on each side and pair them in a table: Rust
    item, TypeScript item, class. Class each pair with the table in
    [references/classes.md](references/classes.md); keep a findings list, each with a class, a
