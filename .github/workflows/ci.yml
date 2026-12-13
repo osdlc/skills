@@ -1,0 +1,41 @@
+# Checks the vault on every pull request and push to main: skillwright builds
+# the packs into dist/ (uploaded as an artifact, never committed), the skills'
+# scripts and this repository's own scripts pass their tests.
+#
+# Every action is pinned to a commit SHA; the comment names its release.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build the packs
+        run: scripts/skillwright build --yes
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: packs
+          path: dist/
+          include-hidden-files: true
+
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 22
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+      - name: Repository scripts
+        run: node --test 'scripts/tests/*.test.mjs'
+      - name: Skill scripts
+        run: bun test --pass-with-no-tests marketplaces
