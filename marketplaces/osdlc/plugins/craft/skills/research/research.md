@@ -13,11 +13,11 @@ allowed-tools:
 
 Usage:
 
-- `/[[research]] <question>` researches one question with a default time box of one session.
-- `/[[research]] <question> --sources repo` stays inside the repo.
+- /[[research]] `<question>` researches one question with a default time box of one session.
+- /[[research]] `<question> --sources repo` stays inside the repo.
 
-Scope: one question, answered with cited findings. Not in scope: deciding (that is
-`/[[decision-make]]`), or building anything.
+Scope: one question, answered with cited findings. Not in scope: deciding (that is the
+`decision-make` skill), or building anything.
 
 Inputs: the question in one sentence, the time box, and the output format. Output: a research
 note with the question, the sources, the findings, the open points, and one recommendation.
