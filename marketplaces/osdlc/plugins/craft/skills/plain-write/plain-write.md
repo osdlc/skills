@@ -1,10 +1,5 @@
 ---
-description: |
-  Rewrite prose in simplified technical language: the ASD-STE100 (Simplified Technical English)
-  writing rules, with the terms defined by the project and its dependencies allowed as technical
-  names, then an accuracy review against the original. Use on all narrative prose, such as task
-  documents, PR summaries, plans and docs, or when asked to "simplify", "make plain" or "STE" a
-  text.
+description: Rewrite prose in Simplified Technical English (ASD-STE100), keeping project terms, then check it against the original. Use on all narrative prose, or when asked to simplify, make plain or STE a text.
 argument-hint: "<path|pr>..."
 allowed-tools:
   - Read
