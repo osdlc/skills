@@ -80,6 +80,5 @@ button and an unreachable control, and a one-finding earlier audit JSON. Serve t
 passes `parley check`, the earlier finding is carried, each seeded fault has a finding with a
 boxed screenshot, and nothing under `docs/parley/x/` is staged.
 
-Needs a the `parley` skill of the parley plugin with the `finding` block and the keep choice
-([parley-cloud#68](https://github.com/sksizer/parley-cloud/pull/68),
-[parley-cloud#69](https://github.com/sksizer/parley-cloud/pull/69)).
+Needs the `parley` skill of the parley plugin, at a version with the `finding` block and the keep
+choice.

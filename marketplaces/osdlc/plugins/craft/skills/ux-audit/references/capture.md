@@ -11,23 +11,12 @@ the keyboard, use them and copy what you cite into `docs/parley/x/<doc id>/`. A 
 that already writes a parley page: merge its findings into the audit document rather than
 serving a second page.
 
-In a repository with `@osdlc/story-harness`:
-
-- `bun run shots:local <package dir>` renders every enrolled story; add `--include <prefix>` to
-  narrow it.
-- `--a11y` runs axe A and AA in light and dark and writes
-  `test-results/story-a11y/a11y-report.json`.
-- `--walk` tabs through each story; the repository's `scripts/story-shots-local/walk-to-parley.ts`,
-  given `test-results/story-walk --out docs/parley`, turns the record into a parley page with the
-  keyboard findings already built. Merge its findings into the audit document rather than serving a
-  second page.
-
 ## Anything else (Playwright)
 
 Write a short script beside the scratch files, not in the repo. For each screen, `page.screenshot`
 to `x/<doc id>/<name>.png`, then box the elements. A region is the element's box as fractions
 of the image (`x`, `y`, `w`, `h` from 0 to 1) with an `id` and a `title`. With
-`@osdlc/story-harness/parley-capture` available:
+`@osdlc/story-harness/parley-capture` installed, which is optional:
 
 ```ts
 import { regionFromBox } from '@osdlc/story-harness/parley-capture'
