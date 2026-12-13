@@ -19,7 +19,7 @@ Usage:
 
 - `<PR# or URL>`: rewrite that PR's title and body in place.
 - No PR: draft a title and body for the current branch, for the caller to pass to
-  `gh pr create --body-file` or `sdlc pr create --body-file`.
+  `gh pr create --body-file` or the project's own PR command.
 - `--kind <kind>`: the preset of sections, as [[pr-body]] lists them. Without it, the kind is
   inferred by the rule in [[pr-body]].
 - `--section "<Heading>: <what it holds>"`: add a section after the kind's sections and before
@@ -46,7 +46,7 @@ of the body beside the body file.
    `git symbolic-ref --short refs/remotes/origin/HEAD` (falling back to `origin/main`), and read
    `git log <base>..HEAD` and `git diff <base>...HEAD`.
 2. **Keep the machine footer.** From an existing body, copy every trailing machine line byte for
-   byte: an HTML comment such as an `sdlc-lease` footer, an `agent-work` marker, and the signature
+   byte: an HTML comment such as a tool's footer, an `agent-work` marker, and the signature
    line above it. They go back at the end, in the same order. With `--agent`, an old signature and
    its marker are replaced by the new one in step 8.
 3. **Read the project rules** by the lookup in [[pr-body]], starting with `--guide`. Note each rule
