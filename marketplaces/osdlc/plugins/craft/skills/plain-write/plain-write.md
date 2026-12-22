@@ -58,7 +58,7 @@ Use the simplest form that shows the content clearly, and one the target format 
 STE allows project technical names. Use these without a definition:
 
 - Terms the project defines in its own terms section: a glossary, a terms folder, or a Terms
-  heading in its docs. In an sdlc project, `docs/glossary.md` and `docs/planning/terms/`.
+  heading in its docs.
 - Terms defined by the packages the project depends on, in each package's own terms section.
 - Names of the project's entity types, states and IDs, such as task, `open/ready`, `T-ABCD`.
 - Names from code, in backticks: commands, paths, identifiers.
