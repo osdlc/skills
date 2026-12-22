@@ -15,7 +15,7 @@ Usage:
 - `--keep-branch` removes the worktree and keeps the local and remote branch, landed or not.
 
 Scope: one branch, with its worktree and its remote copy. It never commits, pushes work, merges or
-deletes work that has not landed. Not in scope: a sweep of old branches.
+deletes work that has not landed. Not in scope: a sweep of old branches, which is /[[branch-sweep]].
 
 Inputs: a git repository with a remote. Output: the branch and worktree gone, or a report of what
 has not landed, with nothing changed.
