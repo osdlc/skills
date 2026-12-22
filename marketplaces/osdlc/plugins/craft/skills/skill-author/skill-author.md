@@ -1,5 +1,5 @@
 ---
-description: Write or tighten a minimal skill, one process with scope, inputs, outputs and numbered steps, calling other skills by wikilink. Use for every new skill in craft or sdlc.
+description: Write or tighten a minimal skill, one process with scope, inputs, outputs and numbered steps, calling other skills by wikilink. Use for every new skill.
 allowed-tools:
   - Read
   - Write
@@ -16,10 +16,10 @@ Usage:
 - /[[skill-author]] `<path to a skill .md>` tightens an existing skill against the checks below.
 
 Scope: the text of one skill. Not in scope: harness packaging (skillwright renders it), scripts,
-and the sdlc wrapper that adds entity writes and gates.
+and any wrapper skill that another plugin builds on it.
 
-Inputs: the process in one sentence, and where the skill lives (`craft` for method, `sdlc` for
-a wrapper). Output: `<name>/<name>.md` in the vault, graded against the checks below.
+Inputs: the process in one sentence, and the plugin the skill belongs to. Output:
+`<name>/<name>.md` in the vault, graded against the checks below.
 
 ## What a minimal skill is
 

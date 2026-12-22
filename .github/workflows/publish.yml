@@ -1,6 +1,7 @@
 # Publishes the plugins built from this vault to osdlc/marketplace.
 #
-# It builds the packs with the pinned skillwright, checks out osdlc/marketplace,
+# It bundles the skills' scripts from npm (scripts/bundle-scripts.ts), builds the
+# packs with the pinned skillwright, checks out osdlc/marketplace,
 # replaces each built plugin's packs and manifest entries there
 # (scripts/publish-marketplace.mjs), and runs the marketplace's own
 # validate.mjs on the result. Every other plugin in the marketplace, such as
@@ -71,6 +72,11 @@ jobs:
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: 22
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+      - name: Bundle the skills' scripts
+        run: |
+          bun install --frozen-lockfile
+          bun run bundle
       - name: Build the packs
         run: scripts/skillwright build --yes
 

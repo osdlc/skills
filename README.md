@@ -31,15 +31,23 @@ A skill's other files go in its `scripts/`, `references/` or `assets/` folder, a
 Only the source is committed. The packs are build output, written to `dist/`, which is ignored.
 
 ```sh
+bun install                            # build and test dependencies
+bun run bundle                         # the skills' bundled scripts, from npm
 scripts/skillwright build --yes        # writes dist/osdlc/
 node --test 'scripts/tests/*.test.mjs' # this repository's scripts
-bun install                            # test dependencies, such as the parley CLI
 bun test --pass-with-no-tests marketplaces
 ```
 
+A script that a skill ships from one of our npm packages, such as pr-stats' `code-stats.mjs`, is
+not committed either. [`scripts/bundles.json`](./scripts/bundles.json) names each one, its
+package and its entry in `scripts/entries/`, and `bun run bundle` builds it into the skill folder
+as one file that runs under plain node. The versions are the ones in `bun.lock`, so a bump of the
+package in `package.json` changes the script. Run `bun run bundle` before `skillwright build`,
+or the packs lack the script.
+
 The skills' tests run under bun. A test that drives parley finds its CLI in the `@osdlc/parley`
-devDependency, the same parley that users install as the `parley` plugin. `package.json` holds
-test dependencies only: nothing in it ships in a pack.
+devDependency, the same parley that users install as the `parley` plugin. Of `package.json`,
+only the bundles ship in a pack.
 
 `scripts/skillwright` runs the pinned skillwright release, so every build uses the same version.
 To try a change in Claude Code, add the build as a marketplace:
