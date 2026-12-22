@@ -1,8 +1,13 @@
 {
   "name": "osdlc-skills",
   "private": true,
-  "description": "Test dependencies for the skills' scripts. Nothing here ships in a pack.",
+  "description": "Build and test dependencies: the packages the skills' bundled scripts are built from, and what their tests need. Nothing here ships in a pack but the bundles.",
   "devDependencies": {
+    "@osdlc/cli-tool": "^0.24.0",
+    "@osdlc/code-stats": "^0.3.3",
     "@osdlc/parley": "^0.5.0"
+  },
+  "scripts": {
+    "bundle": "bun scripts/bundle-scripts.ts"
   }
 }
