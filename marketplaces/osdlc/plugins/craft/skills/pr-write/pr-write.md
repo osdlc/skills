@@ -14,7 +14,7 @@ Usage:
 
 ```text
 /[[pr-write]] [<PR# or URL>] [--kind feature|bug|planning|general] [--section "<Heading>: <what it holds>"]...
-             [--guide <path>] [--base <branch>] [--agent] [--jira]
+             [--guide <path>] [--base <branch>] [--agent] [--jira-adf]
 ```
 
 - `<PR# or URL>`: rewrite that PR's title and body in place.
@@ -28,15 +28,16 @@ Usage:
 - `--base <branch>`: the base for a branch draft. Defaults to the remote default branch.
 - `--agent`: the whole PR is agent work. The body ends with the agent-work signature. Without it,
   the PR is the person's own: the body names no agent and carries no signature.
-- `--jira`: also write a Jira copy of the body, in Jira wiki markup, next to the body file. The
+- `--jira-adf`: also write `<body-file-stem>.adf.json` next to the body file: the body in Atlassian
+  Document Format, the JSON that Jira Cloud's REST API v3 takes as a description or comment. The
   GitHub body stays markdown.
 
 Scope: the title and body of one PR, in the format of [[pr-body]]. Not in scope: opening, merging
 or reviewing the PR, and editing code.
 
 Inputs: a PR or the current branch. Output: the PR's title and body edited on GitHub, or a body
-file in a scratch directory plus the title, printed for the caller. With `--jira`, also a Jira copy
-of the body beside the body file.
+file in a scratch directory plus the title, printed for the caller. With `--jira-adf`, also an ADF
+copy of the body beside the body file.
 
 ## Steps
 
@@ -70,10 +71,11 @@ of the body beside the body file.
    `gh pr edit <pr> --title "$(cat <title-file>)" --body-file <body-file>`, then read it back with
    `gh pr view` and confirm the footer lines match step 2. Without a PR, print the title and the
    body file's path, and the kind used.
-10. **Write the Jira copy, if `--jira`.** Convert the final body file with the peer script:
-    `node <skill-dir>/scripts/to-jira.mjs <body-file> -o <body-file-stem>.jira.txt --strip-comments`.
-    `<skill-dir>` is this skill's folder. Print the copy's path. With a PR, the copy is only a file;
-    the body on GitHub stays markdown.
+10. **Write the ADF copy, if `--jira-adf`.** Convert the final body file with the peer script:
+    `node <skill-dir>/scripts/to-adf.mjs <body-file> -o <body-file-stem>.adf.json`.
+    `<skill-dir>` is this skill's folder. Print the copy's path. With a PR, the copy is only a
+    file; the body on GitHub stays markdown. The script drops HTML comments, so machine footers
+    do not reach Jira.
 
 ## Grading
 
@@ -90,8 +92,8 @@ of the body beside the body file.
 - With `--agent`, the body ends with one agent-work signature. Without it, the skill added no
   signature and no agent name.
 - Every project rule found by the lookup is followed.
-- With `--jira`, a `.jira.txt` copy sits next to the body file, made by `scripts/to-jira.mjs` from the final
-  body, and its path was printed. The GitHub body is still markdown.
+- With `--jira-adf`, a `.adf.json` copy sits next to the body file, made by `scripts/to-adf.mjs`
+  from the final body, and its path was printed. The GitHub body is still markdown.
 
 ## Test environment
 
@@ -99,5 +101,6 @@ A scratch clone of any repo with a pushed branch and an open draft PR whose body
 HTML-comment footer. Run the skill on the PR, then compare the new body with the diff and check
 the footer with `gh pr view <pr> --json body`. Run it once more with no PR and confirm it edits
 nothing on GitHub. Run it with `--kind bug --section "Rollout: how the fix ships"` and confirm the
-bug sections, then Rollout, then Checks and References appear in that order. Run it with `--jira`
-and confirm the `.jira.txt` copy exists and starts with `h2. Summary`.
+bug sections, then Rollout, then Checks and References appear in that order. Run it with
+`--jira-adf` and confirm the `.adf.json` copy exists and its first node is a `heading` reading
+`Summary`.
