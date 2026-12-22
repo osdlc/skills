@@ -1,3 +1,7 @@
 dist/
 node_modules/
 .DS_Store
+
+# Built by scripts/bundle-scripts.ts from npm (scripts/bundles.json).
+marketplaces/osdlc/plugins/craft/skills/pr-stats/scripts/code-stats.mjs
+marketplaces/osdlc/plugins/craft/skills/pr-review/scripts/review-state.mjs
