@@ -38,9 +38,10 @@ before any commit.
    node <skill-dir>/scripts/diff.mjs ts.jsonl rust.jsonl inputs.jsonl
    ```
 
-   It compares object values with their keys sorted, because
-   `serde_json` sorts keys and `JSON.stringify` does not, and prints, per
-   field, how many lines differ and the first few inputs.
+   It compares object values with their keys sorted, because neither side's key order is reliable:
+   `serde_json` sorts a `Value`'s keys (unless built with `preserve_order`) but writes a derived
+   struct in field order, and `JSON.stringify` keeps insertion order. It prints, per field, how many
+   lines differ and the first few inputs.
 
 ## Templates
 
@@ -53,7 +54,7 @@ import { createInterface } from 'node:readline'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 const m = await import(pathToFileURL(resolve(process.argv[2])).href)
-const cp = (s, at) => Array.from(s.slice(0, at)).length
+const codePointOffset = (s, at) => Array.from(s.slice(0, at)).length
 for await (const line of createInterface({ input: process.stdin })) {
   if (!line) continue
   const { id, text } = JSON.parse(line)
@@ -61,7 +62,11 @@ for await (const line of createInterface({ input: process.stdin })) {
     id,
     // one field per function under test, e.g.:
     stripCode: m.stripCode(text),
-    spans: m.findSpans(text).map((s) => ({ ...s, start: cp(text, s.start), end: cp(text, s.end) })),
+    spans: m.findSpans(text).map((s) => ({
+      ...s,
+      start: codePointOffset(text, s.start),
+      end: codePointOffset(text, s.end),
+    })),
   }) + '\n')
 }
 ```

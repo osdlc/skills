@@ -23,7 +23,9 @@ export const parseLines = (text) =>
 
 const byKey = ([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)
 
-// serde_json sorts object keys and JSON.stringify keeps insertion order, so keys are sorted.
+// Neither side's key order is reliable: serde_json sorts a Value's keys (unless built with
+// preserve_order) but writes a derived struct in field order, and JSON.stringify keeps
+// insertion order.
 export const canon = (v) =>
   JSON.stringify(v, (_, x) =>
     x && typeof x === 'object' && !Array.isArray(x)
