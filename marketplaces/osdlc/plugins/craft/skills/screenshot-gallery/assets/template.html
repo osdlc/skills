@@ -1,0 +1,563 @@
+<!doctype html>
+<!-- Generated from gallery.json by the screenshot-gallery skill. Edit gallery.json and regenerate. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{{title}}</title>
+    <style>
+      :root {
+        --bg: #f4f5f7;
+        --panel: #ffffff;
+        --ink: #1b1d21;
+        --muted: #5d636d;
+        --line: #d7dae0;
+        --accent: #0a5fd6;
+        --accent-soft: #e3edfc;
+        --decision: #8a5a00;
+        --outcome: #1f7a3a;
+        --scrim: #101215;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #15171b;
+          --panel: #1d2026;
+          --ink: #e6e8eb;
+          --muted: #9aa1ac;
+          --line: #343843;
+          --accent: #6ea8ff;
+          --accent-soft: #1f2b40;
+          --decision: #e0b056;
+          --outcome: #6fcf8a;
+          --scrim: #0b0c0e;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        display: flex;
+        align-items: flex-start;
+        font:
+          14px/1.5 -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          system-ui,
+          sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+      }
+      a {
+        color: var(--accent);
+      }
+      code {
+        font:
+          12px ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+        padding: 1px 4px;
+        border-radius: 4px;
+        background: var(--accent-soft);
+      }
+      .skip {
+        position: absolute;
+        left: -999px;
+      }
+      .skip:focus {
+        left: 8px;
+        top: 8px;
+        z-index: 10;
+        background: var(--panel);
+        padding: 6px 10px;
+      }
+      nav.toc {
+        position: sticky;
+        top: 0;
+        flex: 0 0 260px;
+        height: 100vh;
+        overflow-y: auto;
+        padding: 24px 16px 24px 24px;
+        border-right: 1px solid var(--line);
+      }
+      nav.toc .toc-title {
+        margin: 0 0 12px;
+        font-weight: 600;
+      }
+      nav.toc ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      nav.toc .toc-cat {
+        margin: 14px 0 4px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      nav.toc a {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 3px 8px;
+        border-radius: 6px;
+        color: var(--ink);
+        text-decoration: none;
+      }
+      nav.toc a:hover,
+      nav.toc a[aria-current='true'] {
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+      nav.toc .count {
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+      main {
+        flex: 1;
+        min-width: 0;
+        padding: 24px 32px 96px;
+      }
+      header.intro {
+        max-width: 80ch;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 24px;
+      }
+      h2.category {
+        margin: 48px 0 0;
+        padding-bottom: 6px;
+        border-bottom: 1px solid var(--line);
+        font-size: 20px;
+      }
+      section {
+        margin-top: 40px;
+        scroll-margin-top: 16px;
+      }
+      section > h2,
+      section > h3 {
+        margin: 0 0 4px;
+        font-size: 18px;
+      }
+      p {
+        max-width: 80ch;
+      }
+      .meta,
+      .summary,
+      .item-note {
+        color: var(--muted);
+      }
+      .checklist {
+        margin: 16px 0;
+        padding: 12px 16px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel);
+      }
+      .checklist h2 {
+        margin: 0 0 4px;
+        font-size: 14px;
+      }
+      .note b {
+        font-weight: 600;
+      }
+      .note-decision b {
+        color: var(--decision);
+      }
+      .note-outcome b {
+        color: var(--outcome);
+      }
+      figure.item {
+        margin: 20px 0 0;
+      }
+      .shots {
+        display: grid;
+        grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr));
+        gap: 12px;
+      }
+      button.shot {
+        display: block;
+        width: 100%;
+        padding: 0;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        overflow: hidden;
+        background: var(--panel);
+        color: inherit;
+        font: inherit;
+        text-align: left;
+        cursor: zoom-in;
+      }
+      button.shot:hover {
+        border-color: var(--accent);
+      }
+      button.shot:focus-visible,
+      .lightbox button:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 2px;
+      }
+      button.shot img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .shot-label {
+        display: block;
+        padding: 4px 8px;
+        border-top: 1px solid var(--line);
+        font-size: 12px;
+        color: var(--muted);
+      }
+      figcaption {
+        padding-top: 6px;
+      }
+      .kind {
+        margin-right: 6px;
+        padding: 1px 6px;
+        border-radius: 999px;
+        font-size: 11px;
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+      .item-note {
+        margin: 2px 0 0;
+      }
+      @media (max-width: 900px) {
+        body {
+          display: block;
+        }
+        nav.toc {
+          position: static;
+          height: auto;
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+        main {
+          padding: 16px;
+        }
+        .shots {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      /* Lightbox */
+      dialog.lightbox {
+        width: 100vw;
+        height: 100vh;
+        max-width: none;
+        max-height: none;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: var(--scrim);
+        color: #f2f3f5;
+      }
+      dialog.lightbox::backdrop {
+        background: transparent;
+      }
+      dialog.lightbox[open] {
+        display: flex;
+        flex-direction: column;
+      }
+      .lb-bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 16px;
+      }
+      .lb-text {
+        flex: 1;
+        min-width: 0;
+      }
+      .lb-section {
+        margin: 0;
+        font-size: 12px;
+        color: #b3b9c3;
+      }
+      .lb-caption {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .lb-caption code {
+        background: rgba(255, 255, 255, 0.12);
+      }
+      .lb-count {
+        font-size: 12px;
+        color: #b3b9c3;
+        font-variant-numeric: tabular-nums;
+      }
+      .lightbox button {
+        min-width: 36px;
+        height: 36px;
+        padding: 0 10px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.08);
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+      }
+      .lightbox button:hover:not(:disabled) {
+        background: rgba(255, 255, 255, 0.18);
+      }
+      .lightbox button:disabled {
+        opacity: 0.35;
+        cursor: default;
+      }
+      .lightbox button[aria-pressed='true'] {
+        background: #f2f3f5;
+        color: #15171b;
+      }
+      .lb-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 0 16px 8px;
+      }
+      .lb-tabs:empty {
+        display: none;
+      }
+      .lb-stage {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr));
+        gap: 12px;
+        padding: 0 16px 16px;
+      }
+      .lb-shot {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        min-height: 0;
+        margin: 0;
+      }
+      .lb-shot img {
+        flex: 0 1 auto;
+        min-height: 0;
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        cursor: zoom-in;
+      }
+      .lb-shot figcaption {
+        text-align: center;
+        font-size: 12px;
+        color: #b3b9c3;
+      }
+      .lb-help {
+        margin: 0;
+        padding: 0 16px 10px;
+        font-size: 11px;
+        color: #8e95a0;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    {{nav}}
+    <main id="content">{{main}}</main>
+    <dialog class="lightbox" aria-modal="true" aria-labelledby="lb-caption">
+      <div class="lb-bar">
+        <div class="lb-text">
+          <p class="lb-section"></p>
+          <p class="lb-caption" id="lb-caption"></p>
+        </div>
+        <span class="lb-count" aria-live="polite"></span>
+        <button type="button" class="lb-mode" aria-pressed="false" hidden>One at a time</button>
+        <button type="button" class="lb-prev" aria-label="Previous item">&larr;</button>
+        <button type="button" class="lb-next" aria-label="Next item">&rarr;</button>
+        <button type="button" class="lb-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="lb-tabs" role="group" aria-label="Shots"></div>
+      <div class="lb-stage"></div>
+      <p class="lb-help">
+        Left and right: previous and next in this section. S: side by side or one at a time. 1 to 9:
+        pick a shot. Esc: close.
+      </p>
+    </dialog>
+    <script>
+      ;(() => {
+        const dlg = document.querySelector('dialog.lightbox')
+        const stage = dlg.querySelector('.lb-stage')
+        const tabs = dlg.querySelector('.lb-tabs')
+        const modeBtn = dlg.querySelector('.lb-mode')
+        const prevBtn = dlg.querySelector('.lb-prev')
+        const nextBtn = dlg.querySelector('.lb-next')
+        const closeBtn = dlg.querySelector('.lb-close')
+        let list = []
+        let index = 0
+        let shot = 0
+        let sideBySide = true
+        let opener = null
+
+        const shotsOf = (fig) =>
+          [...fig.querySelectorAll('button.shot')].map((b) => ({
+            src: b.querySelector('img').getAttribute('src'),
+            alt: b.querySelector('img').alt,
+            label: b.dataset.label || '',
+          }))
+
+        const FOCUSABLE =
+          'a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])'
+
+        // A control that render() disables, hides or replaces drops focus to <body>,
+        // where the dialog's key handler no longer hears it. Put focus back inside.
+        function keepFocus(focused, fromTabs) {
+          if (!dlg.open) return
+          if (focused && focused.isConnected && !focused.disabled && !focused.hidden) return
+          if (fromTabs && tabs.children[shot]) return tabs.children[shot].focus()
+          const other = focused === prevBtn ? nextBtn : focused === nextBtn ? prevBtn : null
+          ;(other && !other.disabled ? other : closeBtn).focus()
+        }
+
+        function render() {
+          const focused = document.activeElement
+          const fromTabs = focused && focused.parentElement === tabs
+          const fig = list[index]
+          const shots = shotsOf(fig)
+          const section = fig.closest('section')
+          dlg.querySelector('.lb-section').textContent = section.querySelector('h2, h3').textContent
+          dlg.querySelector('.lb-caption').innerHTML = fig.querySelector('.caption-text').innerHTML
+          dlg.querySelector('.lb-count').textContent = index + 1 + ' / ' + list.length
+          prevBtn.disabled = index === 0
+          nextBtn.disabled = index === list.length - 1
+          const multi = shots.length > 1
+          modeBtn.hidden = !multi
+          modeBtn.setAttribute('aria-pressed', String(multi && !sideBySide))
+          const showAll = multi && sideBySide
+          const visible = showAll ? shots : [shots[Math.min(shot, shots.length - 1)]]
+          tabs.replaceChildren()
+          if (multi && !sideBySide) {
+            shots.forEach((s, i) => {
+              const b = document.createElement('button')
+              b.type = 'button'
+              b.textContent = i + 1 + '. ' + (s.label || 'Shot ' + (i + 1))
+              b.setAttribute('aria-pressed', String(i === shot))
+              b.addEventListener('click', () => {
+                shot = i
+                render()
+              })
+              tabs.append(b)
+            })
+          }
+          stage.style.setProperty(
+            '--cols',
+            String(visible.length <= 3 ? visible.length : Math.ceil(visible.length / 2)),
+          )
+          stage.replaceChildren(
+            ...visible.map((s) => {
+              const f = document.createElement('figure')
+              f.className = 'lb-shot'
+              const img = document.createElement('img')
+              img.src = s.src
+              img.alt = s.alt
+              f.append(img)
+              if (s.label) {
+                const c = document.createElement('figcaption')
+                c.textContent = s.label
+                f.append(c)
+              }
+              return f
+            }),
+          )
+          keepFocus(focused, fromTabs)
+        }
+
+        function open(fig, shotIndex, trigger) {
+          const scope = fig.closest('section')
+          list = [...scope.querySelectorAll('figure.item')]
+          index = list.indexOf(fig)
+          shot = shotIndex
+          sideBySide = true
+          opener = trigger
+          render()
+          if (!dlg.open) dlg.showModal()
+          closeBtn.focus()
+        }
+
+        function step(delta) {
+          const next = index + delta
+          if (next < 0 || next >= list.length) return
+          index = next
+          shot = 0
+          render()
+        }
+
+        document.querySelectorAll('button.shot').forEach((b) => {
+          b.addEventListener('click', () => {
+            const fig = b.closest('figure.item')
+            open(fig, [...fig.querySelectorAll('button.shot')].indexOf(b), b)
+          })
+        })
+        prevBtn.addEventListener('click', () => step(-1))
+        nextBtn.addEventListener('click', () => step(1))
+        closeBtn.addEventListener('click', () => dlg.close())
+        modeBtn.addEventListener('click', () => {
+          sideBySide = !sideBySide
+          render()
+        })
+        stage.addEventListener('click', (e) => {
+          if (e.target === stage) return dlg.close()
+          const f = e.target.closest('.lb-shot')
+          if (f && sideBySide && stage.children.length > 1) {
+            shot = [...stage.children].indexOf(f)
+            sideBySide = false
+            render()
+          }
+        })
+        dlg.addEventListener('click', (e) => {
+          if (e.target === dlg) dlg.close()
+        })
+        dlg.addEventListener('close', () => {
+          stage.replaceChildren()
+          if (opener) opener.focus()
+        })
+        dlg.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowLeft') step(-1)
+          else if (e.key === 'ArrowRight') step(1)
+          else if ((e.key === 's' || e.key === 'S') && !modeBtn.hidden) modeBtn.click()
+          else if (/^[1-9]$/.test(e.key)) {
+            const n = Number(e.key) - 1
+            if (n < shotsOf(list[index]).length) {
+              shot = n
+              sideBySide = false
+              render()
+            }
+          } else if (e.key === 'Tab') {
+            const f = [...dlg.querySelectorAll(FOCUSABLE)].filter(
+              (el) => !el.hidden && !el.disabled && el.getClientRects().length > 0,
+            )
+            const i = f.indexOf(document.activeElement)
+            const j = e.shiftKey ? (i <= 0 ? f.length - 1 : i - 1) : (i + 1) % f.length
+            f[j].focus()
+          } else return
+          e.preventDefault()
+        })
+
+        const links = [...document.querySelectorAll('nav.toc a[href^="#"]')]
+        if ('IntersectionObserver' in window && links.length) {
+          const io = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((en) => {
+                if (!en.isIntersecting) return
+                links.forEach((a) =>
+                  a.setAttribute('aria-current', String(a.hash === '#' + en.target.id)),
+                )
+              })
+            },
+            { rootMargin: '0px 0px -70% 0px' },
+          )
+          document.querySelectorAll('main section[id]').forEach((s) => io.observe(s))
+        }
+      })()
+    </script>
+  </body>
+</html>
