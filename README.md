@@ -33,8 +33,13 @@ Only the source is committed. The packs are build output, written to `dist/`, wh
 ```sh
 scripts/skillwright build --yes        # writes dist/osdlc/
 node --test 'scripts/tests/*.test.mjs' # this repository's scripts
+bun install                            # test dependencies, such as the parley CLI
 bun test --pass-with-no-tests marketplaces
 ```
+
+The skills' tests run under bun. A test that drives parley finds its CLI in the `@osdlc/parley`
+devDependency, the same parley that users install as the `parley` plugin. `package.json` holds
+test dependencies only: nothing in it ships in a pack.
 
 `scripts/skillwright` runs the pinned skillwright release, so every build uses the same version.
 To try a change in Claude Code, add the build as a marketplace:

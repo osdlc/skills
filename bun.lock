@@ -1,0 +1,15 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "osdlc-skills",
+      "devDependencies": {
+        "@osdlc/parley": "^0.5.0",
+      },
+    },
+  },
+  "packages": {
+    "@osdlc/parley": ["@osdlc/parley@0.5.0", "", { "bin": { "parley": "dist/parley.js" } }, "sha512-XEAyE3ZeU4pgmeL9sMay7VkaiU25+KWEHa0lNx8fpR43W2Soc/LHwmRQi6CN2IXkpudaI0QZdx9sHtdPvShMPQ=="],
+  }
+}
