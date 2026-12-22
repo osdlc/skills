@@ -67,26 +67,27 @@ The [publish workflow](./.github/workflows/publish.yml) publishes a plugin in tw
   own checks and opens a pull request there. Merging that pull request publishes. Other plugins
   there, such as `sdlc`, are left as they are. The pull request lists any skill it would remove.
 
-On a pull request it is a dry run. On a push to main it publishes only while the repository
-variable `PLUGIN_PUBLISHING` is `on`:
+On a pull request it is a dry run. On a push to main:
 
-1. A plugin whose version has no release gets the GitHub release and the marketplace pull request.
+1. A plugin whose version has no release gets the GitHub release, and the marketplace pull request
+   if the repository variable `MARKETPLACE_PUBLISHING` is `on`.
 2. A plugin whose packs changed since its release gets a pull request here that raises its patch
    version, made with `skillwright bump`. Merging it leads to step 1. For a minor or major
    version, run `scripts/skillwright bump <plugin> --minor` in a pull request of your own.
 
-**Leave `PLUGIN_PUBLISHING` unset until craft's move is done.** The marketplace holds craft skills
-that are not here yet, and publishing would remove them for everyone who has craft installed. The
-marketplace's README also says that each sdlc release from sksizer/dev replaces that repository's
-contents, so dev must stop writing craft there first.
+**Leave `MARKETPLACE_PUBLISHING` unset until craft's move is done.** The marketplace holds craft
+skills that are not here yet, and publishing would remove them for everyone who has craft
+installed. The marketplace's README also says that each sdlc release from sksizer/dev replaces that
+repository's contents, so dev must stop writing craft there first.
 
 A manual run takes `open_pr` for the marketplace pull request and `release` for the GitHub
-releases, whatever the variable is.
+releases, whatever the variable is. Use `open_pr` once for a version that was released while the
+variable was off.
 
 ### Archives
 
-[`scripts/pack-archives.mjs`](./scripts/pack-archives.mjs) makes them from a build. Claude's
-uploads take a zip, so use the zips there:
+[`scripts/pack-archives.mjs`](./scripts/pack-archives.mjs) makes them from a build, and each GitHub
+release carries them as its assets. Claude's uploads take a zip, so use the zips there:
 
 | File | Use |
 |---|---|

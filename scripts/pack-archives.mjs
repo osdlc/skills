@@ -64,6 +64,9 @@ export function specFrontmatter(text) {
     if (key) keep = SKILL_KEYS.has(key)
     return keep || line === ''
   })
+  // Claude's skill upload refuses angle brackets in a description.
+  if (lines.some((line) => /^description:.*[<>]/.test(line)))
+    throw new Error('the description has an angle bracket, which Claude refuses on upload')
   return `---\n${lines.join('\n')}---\n${text.slice(match[0].length)}`
 }
 
@@ -128,7 +131,11 @@ export function pack(build, out) {
         const dest = join(stage, 'skills', plugin, skill)
         cpSync(join(skills, skill), dest, { recursive: true })
         const note = join(dest, 'SKILL.md')
-        writeFileSync(note, specFrontmatter(readFileSync(note, 'utf8')))
+        try {
+          writeFileSync(note, specFrontmatter(readFileSync(note, 'utf8')))
+        } catch (e) {
+          throw new Error(`${plugin}/${skill}: ${e.message}`)
+        }
         for (const f of ['LICENSE', 'NOTICE']) copyFileSync(join(ROOT, f), join(dest, f))
         zip(join(out, `${name}-skill-${skill}.zip`), dirname(dest), skill)
         report.push(`${name}-skill-${skill}.zip`)

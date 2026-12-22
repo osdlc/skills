@@ -25,6 +25,10 @@ test('specFrontmatter refuses a note with no frontmatter', () => {
   assert.throws(() => specFrontmatter('# a\n'), /no frontmatter/)
 })
 
+test('specFrontmatter refuses an angle bracket in the description', () => {
+  assert.throws(() => specFrontmatter('---\nname: a\ndescription: Use <x>.\n---\n'), /angle bracket/)
+})
+
 test('outsideFiles finds only existing files outside the skill', () => {
   const plugin = mkdtempSync(join(tmpdir(), 'outside-'))
   write(plugin, {

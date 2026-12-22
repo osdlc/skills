@@ -12,16 +12,18 @@
 #
 # - On a pull request it is a dry run: it prints what would change and pushes
 #   nothing. The run's `archives` artifact holds the archives.
-# - On a push to main it publishes, but only while the repository variable
-#   PLUGIN_PUBLISHING is `on`. Until then it is a dry run too. Per plugin:
-#   - its version has no <plugin>/v<version> tag: it makes that GitHub release
-#     with the archives, and opens the osdlc/marketplace pull request;
+# - On a push to main, per plugin:
+#   - its version has no <plugin>/v<version> tag: it makes that GitHub release,
+#     with the archives as its assets. Only while the repository variable
+#     MARKETPLACE_PUBLISHING is `on`, it also opens the osdlc/marketplace pull
+#     request;
 #   - its version is released but its packs have changed since: it opens or
 #     updates a pull request here that raises the version (skillwright bump).
 #     Merging that pull request releases it.
 # - A manual run (workflow_dispatch) does what its inputs say, whatever the
 #   variable is: `open_pr` opens the marketplace pull request, `release` makes
-#   the GitHub releases (from main only). With neither it is a dry run.
+#   the GitHub releases (from main only). With neither it is a dry run. Use
+#   `open_pr` for a version that was released while the variable was off.
 #
 # Merging the osdlc/marketplace pull request, which publishes there, always
 # stays with the owner.
@@ -29,7 +31,9 @@
 # Prerequisite for either pull request, set by the owner: the repository secret
 # RELEASE_PLZ_APP_PRIVATE_KEY, the private key of the osdlc-release GitHub App,
 # and that App installed on osdlc/marketplace and on this repository.
-# osdlc/skillwright and osdlc/sitroom use the same App.
+# osdlc/skillwright and osdlc/sitroom use the same App. The GitHub releases need
+# neither. Without the secret, a push to main warns instead of opening the
+# version pull request.
 #
 # Every action is pinned to a commit SHA; the comment names its release.
 name: publish
@@ -56,15 +60,10 @@ concurrency:
   group: publish-${{ github.ref }}
   cancel-in-progress: false
 
-env:
-  # 'true' only when a push to main may publish.
-  AUTO: ${{ github.event_name == 'push' && vars.PLUGIN_PUBLISHING == 'on' }}
-
 jobs:
   build:
     runs-on: ubuntu-latest
     outputs:
-      auto: ${{ env.AUTO }}
       unreleased: ${{ steps.plan.outputs.unreleased }}
       changed: ${{ steps.plan.outputs.changed }}
     steps:
@@ -96,7 +95,7 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     env:
-      OPEN_PR: ${{ inputs.open_pr || (needs.build.outputs.auto == 'true' && needs.build.outputs.unreleased != '') }}
+      OPEN_PR: ${{ inputs.open_pr || (github.event_name == 'push' && vars.MARKETPLACE_PUBLISHING == 'on' && needs.build.outputs.unreleased != '') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
@@ -177,7 +176,7 @@ jobs:
     needs: build
     if: >-
       github.ref == 'refs/heads/main' && needs.build.outputs.unreleased != ''
-      && (inputs.release || needs.build.outputs.auto == 'true')
+      && (inputs.release || github.event_name == 'push')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -214,13 +213,21 @@ jobs:
 
   version-pr:
     needs: build
-    if: needs.build.outputs.auto == 'true' && needs.build.outputs.changed != ''
+    if: github.event_name == 'push' && needs.build.outputs.changed != ''
     runs-on: ubuntu-latest
+    env:
+      HAS_KEY: ${{ secrets.RELEASE_PLZ_APP_PRIVATE_KEY != '' }}
     steps:
+      - name: No App key
+        if: env.HAS_KEY != 'true'
+        env:
+          PLUGINS: ${{ needs.build.outputs.changed }}
+        run: echo "::warning::$PLUGINS changed since the last release. RELEASE_PLZ_APP_PRIVATE_KEY is not set, so raise the version by hand with scripts/skillwright bump."
       # The App's token, not the workflow's: a pull request that the workflow's
       # token opens starts no CI.
       - name: Token for this repository
         id: app-token
+        if: env.HAS_KEY == 'true'
         uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
         with:
           client-id: Iv23liYTGAl78fzN8YWm
@@ -228,9 +235,11 @@ jobs:
           permission-contents: write
           permission-pull-requests: write
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: env.HAS_KEY == 'true'
         with:
           token: ${{ steps.app-token.outputs.token }}
       - name: Open or update the version pull request
+        if: env.HAS_KEY == 'true'
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           PLUGINS: ${{ needs.build.outputs.changed }}
@@ -245,7 +254,7 @@ jobs:
           git switch -c "$branch"
           git commit -q -a -m "$title"
           git push --force origin "$branch"
-          body="The packs changed since the last release. Merging this releases them: the publish workflow makes the GitHub release and opens the osdlc/marketplace pull request. The next push to main rewrites this branch, so for a minor or major version close this and run \`scripts/skillwright bump <plugin> --minor\` in a pull request of your own."
+          body="The packs changed since the last release. Merging this releases them: the publish workflow makes the GitHub release, and opens the osdlc/marketplace pull request if that is switched on. The next push to main rewrites this branch, so for a minor or major version close this and run \`scripts/skillwright bump <plugin> --minor\` in a pull request of your own."
           number=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&head=${GITHUB_REPOSITORY_OWNER}:$branch" --jq '.[0].number // empty')
           if [ -n "$number" ]; then
             gh api -X PATCH "repos/$GITHUB_REPOSITORY/pulls/$number" -f title="$title" -f body="$body" --jq .html_url
