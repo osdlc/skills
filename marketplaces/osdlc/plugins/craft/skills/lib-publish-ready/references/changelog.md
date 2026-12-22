@@ -75,11 +75,10 @@ These versions were never published. They are rebuilt from the git history.
 ## Release tools
 
 - Hand-edited CHANGELOG: `fixes` replaces the file with the draft.
-- Changesets: the home's tool writes `version` and `CHANGELOG.md`, so neither is edited by hand.
-  The Unreleased text becomes the changeset summary. The history section goes into
-  `CHANGELOG.md` once, below where Changesets writes.
-- release-plz: the same as Changesets. The Unreleased text becomes the release notes input, and
-  the history section goes in once, below where release-plz writes.
+- A release tool that writes the version and `CHANGELOG.md` (such as Changesets, release-plz or
+  semantic-release): neither is edited by hand. The Unreleased text becomes the tool's input
+  (a changeset summary, or the release notes), and the history section goes into
+  `CHANGELOG.md` once, below where the tool writes.
 
 ## Release entry
 
@@ -92,7 +91,7 @@ This is how bar row Q19 is graded, on the file as it is.
 - Release mode, when the audited ref is the release commit for version X: a dated heading for X
   with no tag yet passes.
 - Otherwise a dated heading with no tag is a gap.
-- Changesets headings (`## X.Y.Z`, no brackets, no date) are accepted; the tag check is the
+- A release tool's own heading form, such as Changesets' `## X.Y.Z` (no brackets, no date), is accepted; the tag check is the
   whole test.
 - The `History before the first public release` section is exempt: its versions were never
   published.

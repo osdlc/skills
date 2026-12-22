@@ -1,6 +1,6 @@
-# npm checks
+# JavaScript and TypeScript: packages on npm
 
-The checks for each row of the [quality bar](quality-bar.md) when the package is published to
+The checks for each row of the [quality bar](../quality-bar.md) when the package is published to
 npm. Commands and npm facts only; the rows and methods are explained in the files they link to.
 
 ## Setup
@@ -21,7 +21,6 @@ npm. Commands and npm facts only; the rows and methods are explained in the file
 
 - The public API is what `exports` (or `main`) in `package.json` exposes, followed through
   the entry files' re-exports. Each subpath in `exports` is part of it, and so is each `bin`.
-- These commands are the manual fallback until the sdlc CLI's `sdlc lib history` command lands.
 - Old directories:
   `git log <ref> -S'<main export name>' --format='%h %ad %s' --date=short -- '*.ts'`. Search `--all`
   only when the ref finds nothing before the first commit. Add each old directory to `<old dirs>`.

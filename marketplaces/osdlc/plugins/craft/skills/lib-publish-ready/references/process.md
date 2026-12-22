@@ -169,7 +169,7 @@ The Name and API gates are hard to undo after release, so each needs the owner's
 - A sign-off carries no survey or audit text.
 - The report shows each as recorded or pending, and asks for it until it is recorded.
 
-## `name-survey`: name survey `[owner]`
+## `name-survey`: name survey
 
 - Reads: the candidate name, the target registries, the code host.
 - Does:
@@ -181,19 +181,19 @@ The Name and API gates are hard to undo after release, so each needs the owner's
     domain whose names could be mistaken for this one.
   - Registries of other languages the library might reach later.
   - A web search for projects or companies in the same space using the name.
-  - The registry checks and name rules for each ecosystem are in its file. Domains and social
+  - The registry checks and name rules for each language are in its addition. Domains and social
     handles are out of scope unless the library gets a docs site (`promotion`).
 - Produces: a dated table of conflicts and overlaps, a keep-or-rename recommendation, and an
   owner question asking to sign off on the chosen name. Trademark risk is noted, not judged.
 - Gate: none.
 
-## `prior-art`: prior-art survey `[owner]`
+## `prior-art`: prior-art survey
 
 - Reads: the library's purpose and main identifiers, public registries, and the owner's own
   repos.
 - Does:
   - Outside: search the target registries by keyword and category, curated lists for the
-    ecosystem, and the web, for libraries that solve the same problem. The ecosystem file
+    ecosystem, and the web, for libraries that solve the same problem. The language addition
     names the registry searches.
   - Inside, duplicated code: search the owner's repos for code that does the library's job
     by hand, for example by grepping for its main identifiers and operations, or with
@@ -211,7 +211,7 @@ The Name and API gates are hard to undo after release, so each needs the owner's
   suitable candidate, it also raises the Alternatives gate owner question.
 - Gate: none.
 
-## `stability`: stability evidence `[bar]`
+## `stability`: stability evidence
 
 - Reads: the git history of the public items, and for the floor the target registries, the
   project's library roster and the code host's repos and tags.
@@ -220,25 +220,25 @@ The Name and API gates are hard to undo after release, so each needs the owner's
   1.0), which items are stable, and the first public version.
 - Gate: none.
 
-## `home`: home evidence `[bar]`
+## `home`: home evidence
 
 - Reads: the consumers in the owner's repos.
 - Does: counts consumers, the public items each uses, and how often a library change came
-  with a consumer change. The commands are in the ecosystem file, under Gate evidence.
+  with a consumer change. The commands are in the language addition, under Gate evidence.
 - Produces: a recommendation for where the library is developed and released from, and with
   which sibling libraries.
 - Gate: none.
 
-## `audit`: readiness audit `[bar]`
+## `audit`: readiness audit
 
-- Reads: the package, the quality bar, the ecosystem file.
+- Reads: the package, the quality bar, the language addition.
 - Does: runs /[[lib-publish-ready]] `<package dir>`.
 - Produces: the readiness report with its API inventory, owner questions, a tagged fix list
   ([Fix-list tags](#fix-list-tags)) and the [CHANGELOG draft](changelog.md). Where the report
   lives is in [After the audit](../lib-publish-ready.md#after-the-audit).
 - Gate: none.
 
-## `api-review`: public API review `[owner]`
+## `api-review`: public API review
 
 - Reads: the report's API section and the API owner questions.
 - Does: the owner reviews every public item and its example, and answers each flagged item:
@@ -248,7 +248,7 @@ The Name and API gates are hard to undo after release, so each needs the owner's
   line; it runs while the agent line works.
 - Gate: Worthwhile.
 
-## `decisions`: owner decisions `[lesson]`
+## `decisions`: owner decisions
 
 - Reads: the owner questions.
 - Does: the owner answers each one.
@@ -258,7 +258,7 @@ The Name and API gates are hard to undo after release, so each needs the owner's
   package's own planning folder (bar row Q21).
 - Gate: Worthwhile, except that it may run to record the Alternatives gate answer.
 
-## `bug-scan`: bug scan `[lesson]`
+## `bug-scan`: bug scan
 
 - Reads: the package source and tests, and the fix list.
 - Does: reviews the package for correctness: edge cases, error paths, races and platform
@@ -267,7 +267,7 @@ The Name and API gates are hard to undo after release, so each needs the owner's
   [Fix-list tags](#fix-list-tags) says.
 - Gate: Worthwhile.
 
-## `fixes-safe`: safe fixes `[lesson]`
+## `fixes-safe`: safe fixes
 
 - Reads: the fix items tagged `safe`.
 - Does: lands one change per `safe` item. It never touches an item flagged on the API review
@@ -276,7 +276,7 @@ The Name and API gates are hard to undo after release, so each needs the owner's
 - Produces: the safe fixes.
 - Gate: Worthwhile.
 
-## `move`: move to the home repo `[lesson]`
+## `move`: move to the home repo
 
 - Reads: the fixes so far, and the home repo from `--home` or the `home` step.
 - Does: opens a draft PR in the home repo that carries the library with the fixes so far. The
@@ -285,7 +285,7 @@ The Name and API gates are hard to undo after release, so each needs the owner's
 - Produces: the draft PR.
 - Gate: Worthwhile.
 
-## `fixes`: fixes and re-audit `[lesson]`
+## `fixes`: fixes and re-audit
 
 - Reads: the fix list, and the answers from the owner line.
 - Does: runs after both lines are done. Lands the changes on the PR that `move` opened, one
@@ -296,16 +296,16 @@ The Name and API gates are hard to undo after release, so each needs the owner's
 - Produces: a report with no blocker.
 - Gate: Worthwhile, Name, API and Stable.
 
-## `move-ready`: mark the move ready `[lesson]`
+## `move-ready`: mark the move ready
 
 - Reads: the re-audit report and the draft PR.
 - Does: marks the PR ready for the owner to merge. The owner merges.
 - Produces: a PR ready to merge. This is the last step `--autonomy-to` allows.
 - Gate: Worthwhile, Name, Home and Ready.
 
-## `release`: first publish and release `[bar]`, detail `[lesson]`, rule `[owner]`
+## `release`: first publish and release, detail, rule
 
-- Reads: bar row Q22 and the ecosystem file's Q22 checks.
+- Reads: bar row Q22 and the language addition's Q22 checks.
 - Does: publishes the first version through the release workflow, on the same path as later
   releases, with no special first-release tag. Then switches to trusted publishing. Sibling
   packages release in dependency order.
@@ -320,7 +320,7 @@ The Name and API gates are hard to undo after release, so each needs the owner's
 - Produces: the published version, verified from a clean consumer.
 - Gate: Worthwhile and Release.
 
-## `cutover`: cut over to the published package `[lesson]`
+## `cutover`: cut over to the published package
 
 - Reads: the published version.
 - Does: runs as a separate run after `release`. Opens a PR in the consumer repo that switches
@@ -329,7 +329,7 @@ The Name and API gates are hard to undo after release, so each needs the owner's
   no local copy remains.
 - Gate: Worthwhile.
 
-## `promotion`: promotion `[bar]`
+## `promotion`: promotion
 
 - Reads: the `prior-art` table and the audience.
 - Does: picks README only, a docs site, or a docs site and announcements.

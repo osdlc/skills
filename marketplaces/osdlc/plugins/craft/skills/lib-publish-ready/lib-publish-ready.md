@@ -52,9 +52,10 @@ Each fact is stated once, in the file that owns it. The others link to it.
 | [version-replay](references/version-replay.md) | How the first public version is found and chosen, including the floor from earlier names. |
 | [changelog](references/changelog.md) | How the CHANGELOG draft is built, sanitized, put in place, and graded (row Q19). |
 | [api-review](references/api-review.md) | The API inventory, its flags, the examples rule, the review surface, and the twin check. |
-| [rust](references/rust.md), [npm](references/npm.md) | Commands and registry facts for each row and gate, one file per ecosystem. |
+| [languages](references/languages/README.md) | The language additions: commands and registry facts for each row and gate, one file per language and registry (Rust on crates.io, JavaScript and TypeScript on npm), and what a new one must hold. |
 
-A package with no matching ecosystem file is audited on the bar alone; say so in the report.
+The bar, the process and the other references hold for every language. A package with no
+language addition is audited on the bar alone; say so in the report's `Languages:` field.
 
 A caller that runs this skill or a step picks model and effort from
 [Model and effort per step](references/process.md#model-and-effort-per-step).
@@ -62,9 +63,9 @@ A caller that runs this skill or a step picks model and effort from
 ## Steps
 
 1. Read the project's `CLAUDE.md` and `AGENTS.md` for rules that bear on packages. Read the
-   manifest and pick the ecosystem file(s). Read the process, the bar and those files.
+   manifest and pick the language addition(s) for it. Read the process, the bar and those files.
 2. Pack the artifact as the bar's Audit target says. Copy the package at the ref to a scratch
-   directory as the ecosystem file's Setup says, and run every build, pack, test and install
+   directory as the language addition's Setup says, and run every build, pack, test and install
    command in the copy.
 3. Read the package: manifest, README, CHANGELOG, licence files, every public item, the
    tests and any examples.
@@ -75,7 +76,7 @@ A caller that runs this skill or a step picks model and effort from
 5. Write the API section as api-review says, and record the API gate in the Gates table.
 6. Draft the CHANGELOG in the `--changelog` mode as changelog says. Record the mode, the
    left-out entries and the check result in the Version section.
-7. Check every row of the bar with the ecosystem check for it. Record the command or file and
+7. Check every row of the bar with the language addition's check for it. Record the command or file and
    line as evidence, and a verdict.
 8. Write the owner questions: one per row with the owner verdict, one per gate, one for a
    `--home` the evidence disagrees with, the API questions api-review names, and the version
@@ -105,7 +106,7 @@ table.
 
 <agent-work table>
 
-Package: <dir> at <ref> (<commit>). Ecosystems: <rust | npm | …>. Artifact audited: <what the release pipeline packs, and how>. Previous report: <path or none>.
+Package: <dir> at <ref> (<commit>). Languages: <the language additions used, such as rust or npm; or none, audited on the bar alone>. Artifact audited: <what the release pipeline packs, and how>. Previous report: <path or none>.
 Target: <home it is released from>, <registries>.
 Tools not installed: <tools, and the rows checked by reading instead, or none>.
 
@@ -200,14 +201,19 @@ audit kind and dated, for example
 
 ## Test environment
 
-A scratch copy of a small crate with these planted cases:
+A scratch copy of a small package with these planted cases, once for each language addition (a
+crate for rust, a TypeScript package for npm), with the language's form of each case:
 
 - a row it meets (pass);
 - a dated CHANGELOG heading for a version with no tag, audited without `--release` (gap);
 - a manifest entry that points a runtime at source it cannot load (blocker);
+- the crate audited with its addition withheld, as for a language with no addition (the
+  `Languages:` field says none, and each row's evidence names what was read);
 - no earlier published version (n/a for Q18 Versioning);
 - an undecided platform list (owner);
-- `license-file` with a custom licence instead of an SPDX `license` (owner, Q16);
+- a custom licence instead of an SPDX expression, such as a crate's `license-file` (owner, Q16);
+- an SPDX licence other than the one the home's stated licence policy names (owner, Q16), and
+  the same licence in a home with no policy (pass);
 - a release workflow that packs with a flag the audit would not use by default (the
   difference is recorded in `Artifact audited:`);
 - no CI job on the oldest supported version (gap, Q11);
@@ -222,19 +228,19 @@ A scratch copy of a small crate with these planted cases:
   starts before the move and counts it);
 - a breaking change after the first commit, which the replay counts as a minor bump;
 - a manifest version above the replayed version, which `max` keeps;
-- a TypeScript twin package beside the crate (same name under `packages/ts/`), whose behaviour
-  change landed in one twin only and whose CHANGELOG names no twin version (Q24 gap; the draft
-  for the crate names the twin version);
-- a twin whose major.minor differs from the crate's (Q24 gap; an aligned version in the Version
+- a twin package in another language, with the same name in that language's package folder,
+  whose behaviour change landed in one twin only and whose CHANGELOG names no twin version (Q24
+  gap; the draft names the twin version);
+- a twin whose major.minor differs from the package's (Q24 gap; an aligned version in the Version
   section's `Twin:` line; an `Aligned with` line in the draft; with `--release` set to a
   different version, a Q24 owner question instead);
 - a commit message that names a person and links a private PR, which must not reach the draft;
 - a prior-art candidate that is suitable, with a recent release and an OSI licence (the run
   stops after `audit`, the report shows the answer pending, and the owner question is asked).
 
-A second fixture covers the floor: a crate whose rename history gives an old name that is an
-existing crates.io crate with a known highest version above the replay, recorded in the test
-(the floor wins, and the Version section's `Floor` line names that crate). It has no case
+A second fixture covers the floor: a package whose rename history gives an old name that is an
+existing package on its registry with a known highest version above the replay, recorded in the test
+(the floor wins, and the Version section's `Floor` line names that package). It has no case
 for "no earlier published version".
 
 Run the skill on it. Expect each case in the rows, the gap and blocker in the fix list, the

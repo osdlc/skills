@@ -2,8 +2,8 @@
 
 How the audit picks the first public version. It is part of the `stability` step in
 [process](process.md). The replay finds the version the library would have reached if every
-change had been released under semver. The commands for one ecosystem are in its file, under
-Gate evidence, Stable ([rust](rust.md), [npm](npm.md)).
+change had been released under semver. The commands for one language are in its
+[language addition](languages/README.md), under Gate evidence, Stable.
 
 ## Strategies
 
@@ -48,8 +48,8 @@ Find the earlier names and the mirrors:
    organisation, to find a mirror repo, then `git ls-remote --tags <mirror>`. A tag without a
    release still holds its number.
 
-Then query each name and scope on its registry, with the commands in the ecosystem file under
-Gate evidence, Floor ([rust](rust.md), [npm](npm.md)). Record each name, where it was checked,
+Then query each name and scope on its registry, with the commands in the language addition under
+Gate evidence, Floor. Record each name, where it was checked,
 the date, and its highest version, in the report's Version section. A name that looks unrelated
 but the history shows was this library still counts. If the chain of names is unclear, ask
 the owner for it, and say which names were checked.
@@ -61,7 +61,7 @@ the owner for it, and say which names were checked.
    commit and each move. A port of a library from another language starts at this package's
    first commit; the other library's history is Stable evidence only.
 2. List the public API: what the manifest's entry points expose, followed through re-exports.
-   The ecosystem file says where to look.
+   The language addition says where to look.
 3. Make one row per release unit. A release unit is one commit on the default branch's
    first-parent line. PRs merged into an integration branch count together, at the merge that
    brought them onto the default branch. For each commit:
@@ -70,8 +70,6 @@ the owner for it, and say which names were checked.
      `git rev-list --ancestry-path <sha>..<default branch>`, keep the commits that are also in
      `git rev-list --first-parent <default branch>`, and pick the oldest. (`--first-parent`
      together with `--ancestry-path` prints nothing for a commit off the first-parent line.)
-     Where the `sdlc lib history <dir> --json` command is available (experimental), it does
-     this mechanically; the recipe is the fallback.
    - Name the unit by its PR: the number in its squash or merge subject, or
      `gh api repos/<owner>/<repo>/commits/<unit sha>/pulls --jq '.[0].number'`. Ask about the
      unit, never the inner commit, which names a child PR. A unit with no PR is named by its sha.
@@ -133,7 +131,8 @@ version with the old API was ever public, so it costs no bump.
 
 ## Twins
 
-Twins (row Q24) share major.minor. A minor or major bump in one twin bumps the other, released
+Twins (row Q24) follow the home's own version rule for twins where it states one. The rest of
+this section is the default, for a home that states none: twins share major.minor. A minor or major bump in one twin bumps the other, released
 together (in the same PR, or a linked PR in the twin's repo), even when the other has no code
 change. Patch releases are independent, so a twin with no change needs no patch release.
 

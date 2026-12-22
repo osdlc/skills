@@ -1,6 +1,6 @@
-# Rust and crates.io checks
+# Rust: crates on crates.io
 
-The checks for each row of the [quality bar](quality-bar.md) when the package is a crate
+The checks for each row of the [quality bar](../quality-bar.md) when the package is a crate
 published to crates.io. Commands are one per line and use `env VAR=value` so they run in any
 shell.
 
@@ -61,7 +61,6 @@ Notes:
 
 ### Stable
 
-- These commands are the manual fallback until the sdlc CLI's `sdlc lib history` command lands.
 - Old directories:
   `git log <ref> -S'<public item name>' --format='%h %ad %s' --date=short -- '*.rs'`. Search `--all`
   only when the ref finds nothing before the first commit. Add each old directory to `<old dirs>`.
@@ -78,7 +77,7 @@ Notes:
   first commit.
 - A rename commit with no line changes is not an API change. Behaviour changes need the commit
   messages from the first list read.
-- The public API for the [version replay](version-replay.md) is every `pub` item reachable
+- The public API for the [version replay](../version-replay.md) is every `pub` item reachable
   from `src/lib.rs`, followed through `pub use` re-exports. `cargo public-api -p <crate>` (if
   installed) lists it.
 
@@ -323,7 +322,7 @@ Notes:
 ### Q20 Community and Q21 Public decisions
 
 - `CONTRIBUTING.md` and `SECURITY.md` in the crate or its repo.
-- Q21: read the decision notes where the `decisions` step in [process](process.md) puts them.
+- Q21: read the decision notes where the `decisions` step in [process](../process.md) puts them.
 
 ### Q22 Publish path
 
