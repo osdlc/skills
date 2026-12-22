@@ -71,13 +71,18 @@ With no marker there is nothing to rebuild; the ref first exists once `claim` wr
 three files in a scratch directory, not the repo.
 
 ```sh
-gh api --paginate repos/<owner>/<repo>/pulls/<number>/reviews > reviews.json
-gh api --paginate repos/<owner>/<repo>/pulls/<number>/comments > comments.json
-node <skill-dir>/scripts/review-state.mjs from-pr <number> --reviews reviews.json --comments comments.json \
-  --me <actor> --author <PR author login> --out rebuild.json
-node <skill-dir>/scripts/review-state.mjs rebuild <number> --from rebuild.json
-node <skill-dir>/scripts/review-state.mjs read <number>
+gh api --paginate repos/<owner>/<repo>/pulls/<number>/reviews > reviews.json &&
+  gh api --paginate repos/<owner>/<repo>/pulls/<number>/comments > comments.json &&
+  node <skill-dir>/scripts/review-state.mjs from-pr <number> --reviews reviews.json --comments comments.json \
+    --me <actor> --author <PR author login> --out rebuild.json &&
+  node <skill-dir>/scripts/review-state.mjs rebuild <number> --from rebuild.json &&
+  node <skill-dir>/scripts/review-state.mjs read <number>
 ```
+
+When any step fails (a `gh api` read, `from-pr` or `rebuild`), release the claim if this session
+holds one, report the error and move on. Do not go on from the index as it was: a failed read
+would rebuild it without the findings it missed, and a failed `from-pr` or `rebuild` leaves it
+unrepaired.
 
 `from-pr` reads our review markers, the finding markers on inline comments and in review bodies, and
 the `declined:` / `fixed in <sha>` replies in their threads. Use the findings from the final `read`

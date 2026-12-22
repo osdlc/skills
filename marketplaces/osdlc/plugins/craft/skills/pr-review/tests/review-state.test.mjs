@@ -712,7 +712,7 @@ describe('from-pr parser', () => {
     expect(r.findings[0].status).toBe('fixed')
   })
 
-  test('parseJsonArrays accepts one array, concatenated arrays and a slurped array of arrays', () => {
+  test('parseJsonArrays accepts one array, concatenated or spliced pages, and a slurped array of arrays', () => {
     const a = [{ id: 1, body: 'has ] and [ and "quote\\" in it' }]
     const b = [{ id: 2 }]
     expect(parseJsonArrays(JSON.stringify(a))).toEqual(a)
@@ -723,7 +723,19 @@ describe('from-pr parser', () => {
     ])
     expect(parseJsonArrays(JSON.stringify([a, b]))).toEqual([...a, ...b])
     expect(parseJsonArrays('[]')).toEqual([])
+    // gh prints `[]` for an empty list; empty text is a read that failed.
+    expect(() => parseJsonArrays('')).toThrow()
     expect(() => parseJsonArrays('[{')).toThrow()
+    expect(parseJsonArrays('[{"id":1},{"id":2}]')).toEqual([{ id: 1 }, { id: 2 }])
+    // gh 2.45 and later splice REST pages into one array, leaving `[,` after an empty first page.
+    expect(parseJsonArrays('[,{"id":2}]')).toEqual([{ id: 2 }])
+    // A run that failed partway leaves the array open.
+    expect(() => parseJsonArrays('[{"id":1}{"message":"x"}')).toThrow()
+    // A value that is not a list, such as gh's error body, is not read as an item.
+    expect(() => parseJsonArrays('{"message":"Not Found"}')).toThrow()
+    expect(() => parseJsonArrays('[{"id":1}]{"message":"x"}')).toThrow()
+    expect(() => parseJsonArrays('null')).toThrow()
+    expect(() => parseJsonArrays('[[{"id":1}],null]')).toThrow()
   })
 
   test('from-pr subcommand prints the rebuild input, writes --out, and feeds rebuild', () => {

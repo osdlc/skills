@@ -8,7 +8,7 @@
         "@osdlc/cli-tool": "^0.24.0",
         "@osdlc/code-stats": "^0.3.3",
         "@osdlc/parley": "^0.5.0",
-        "@osdlc/review-state": "^0.1.1",
+        "@osdlc/review-state": "^0.2.0",
       },
     },
   },
@@ -39,9 +39,9 @@
 
     "@osdlc/result": ["@osdlc/result@0.1.0", "", {}, "sha512-g3iu2MwvWQwAijFmjaNlUiQasBPCf4N0gbayD30Fma96x/GiCZoQk5FeTUHddTsSVGXfIxHDGZMVgIIOa299Jg=="],
 
-    "@osdlc/review-state": ["@osdlc/review-state@0.1.1", "", { "dependencies": { "@osdlc/command-seam": "^0.16.0", "@osdlc/ref-lease": "^0.4.2", "@osdlc/rule-review": "^0.4.20", "@osdlc/typed-gh": "^0.22.0", "@osdlc/typed-git": "^0.25.0" }, "bin": { "review-state": "bin/review-state.js" } }, "sha512-LQePQNAetgGqyWOIHYHYJmCsdZMDjPq2Uvdr0beBp4lOilaHEGLanGaKQDE38r/ewuyzxRQcfH8iexkUNHXxNA=="],
+    "@osdlc/review-state": ["@osdlc/review-state@0.2.0", "", { "dependencies": { "@osdlc/command-seam": "^0.16.0", "@osdlc/ref-lease": "^0.4.2", "@osdlc/rule-review": "^0.4.21", "@osdlc/typed-gh": "^0.22.0", "@osdlc/typed-git": "^0.25.0" }, "bin": { "review-state": "bin/review-state.js" } }, "sha512-+zwGFC/IHbx1+2hs8VYI/ePa/se8OdynVRK/fWRubsDOKuVp9qnfWbBm/x4UjNwVghfeDgzz/Cjw5IVp22E0Tw=="],
 
-    "@osdlc/rule-review": ["@osdlc/rule-review@0.4.20", "", { "dependencies": { "@osdlc/agent-call": "^0.19.0", "@osdlc/cli-tool": "^0.25.0", "@osdlc/command-seam": "^0.16.0", "@osdlc/intersect": "^0.3.1", "@osdlc/path-guard": "^0.3.1", "@osdlc/typed-git": "^0.25.0", "@osdlc/ux": "^0.1.1" }, "bin": { "rule-review": "bin/rule-review.js" } }, "sha512-UW/FV+6/KWD1UGF/G15WXd/DrzfO4/OM5A88GQWGUr6Z8Jmp9NTQOWooF7SecTun85bIckcMV9poADlQBpD/9g=="],
+    "@osdlc/rule-review": ["@osdlc/rule-review@0.4.21", "", { "dependencies": { "@osdlc/agent-call": "^0.19.0", "@osdlc/cli-tool": "^0.26.0", "@osdlc/command-seam": "^0.16.0", "@osdlc/intersect": "^0.3.1", "@osdlc/path-guard": "^0.3.1", "@osdlc/typed-git": "^0.25.0", "@osdlc/ux": "^0.1.1" }, "bin": { "rule-review": "bin/rule-review.js" } }, "sha512-XkKJhBdH9V0gZqaSZZp6FnVEVzjxULNqak0GVTuofE9a8ZK8voXRIIHRk7P2XaxOGc+Sq8OqhkLTjZDRuQeqVg=="],
 
     "@osdlc/system-model": ["@osdlc/system-model@0.11.1", "", { "dependencies": { "@osdlc/command-seam": "^0.16.0", "@osdlc/etag-write": "^0.3.1", "@osdlc/path-guard": "^0.3.1", "smol-toml": "^1.7.0", "yaml": "^2.9.0" } }, "sha512-SHumKdYNJvUyLp25X/7rlo0IidWszgjHL6rZT5EeMqx1+9DDXjUfN1k1ZuHLPNfsfGww54xr8qw8KutJ5tMRsw=="],
 
@@ -83,7 +83,7 @@
 
     "@osdlc/review-state/@osdlc/typed-git": ["@osdlc/typed-git@0.25.0", "", { "dependencies": { "@osdlc/command-seam": "^0.16.0", "@osdlc/result": "^0.1.0", "hosted-git-info": "^10.1.1" } }, "sha512-dPlqRBL7Lb+WcQsMswWENR98BYql/viiBJTFvxhnFWQ7xsk859gdvm2Pp8+hOMerJHr58hPan1DGClOToiwLNg=="],
 
-    "@osdlc/rule-review/@osdlc/cli-tool": ["@osdlc/cli-tool@0.25.0", "", { "dependencies": { "@osdlc/command-seam": "^0.16.0", "@osdlc/config-layers": "^0.13.1", "@osdlc/etag-write": "^0.3.1", "@osdlc/result": "^0.1.0", "@osdlc/tiered-dirs": "^0.5.0", "@osdlc/ux": "^0.1.1", "commander": "^12.1.0" }, "peerDependencies": { "@modelcontextprotocol/sdk": "^1.32.0", "zod": "^4" }, "optionalPeers": ["@modelcontextprotocol/sdk"], "bin": { "cli-tool-stamp-version": "bin/cli-tool-stamp-version.js" } }, "sha512-kUi0iwv5janRh9SWHimGvYa5lB67IpKK8p3aKsb7u4trDrt5XogfYAXyIK1z+KcBkUyQKOGamAjpSfw1OQn6iQ=="],
+    "@osdlc/rule-review/@osdlc/cli-tool": ["@osdlc/cli-tool@0.26.0", "", { "dependencies": { "@osdlc/command-seam": "^0.16.0", "@osdlc/config-layers": "^0.13.1", "@osdlc/etag-write": "^0.3.1", "@osdlc/result": "^0.1.0", "@osdlc/tiered-dirs": "^0.5.0", "@osdlc/ux": "^0.1.1", "commander": "^12.1.0" }, "peerDependencies": { "@modelcontextprotocol/sdk": "^1.32.0", "zod": "^4" }, "optionalPeers": ["@modelcontextprotocol/sdk"], "bin": { "cli-tool-stamp-version": "bin/cli-tool-stamp-version.js" } }, "sha512-LZYTNSjHVeYvRe+qVunUyYQjWALZfQZ3Xbmz8/1mOh9NjyyCD5KQqdbZn5CT3u035cWZrgy6p8nWsFh0b38RHQ=="],
 
     "@osdlc/rule-review/@osdlc/typed-git": ["@osdlc/typed-git@0.25.0", "", { "dependencies": { "@osdlc/command-seam": "^0.16.0", "@osdlc/result": "^0.1.0", "hosted-git-info": "^10.1.1" } }, "sha512-dPlqRBL7Lb+WcQsMswWENR98BYql/viiBJTFvxhnFWQ7xsk859gdvm2Pp8+hOMerJHr58hPan1DGClOToiwLNg=="],
   }
