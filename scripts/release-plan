@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# Work out what to release from a build, and print it as two lines for $GITHUB_OUTPUT.
+#
+#   scripts/release-plan dist/osdlc
+#
+#   unreleased=<plugins>  plugins whose version has no release tag, <plugin>/v<version>
+#   changed=<plugins>     plugins whose version is released, but whose packs differ from that
+#                         release, so their version must rise before the change can ship
+#
+# Names are separated by spaces. `skillwright bump --changed-since` makes the comparison, against
+# the <marketplace>-packs.tar.gz that the release carries. That file, unlike a build of the tag,
+# holds the bundled scripts, which are not committed. Needs `gh`, `jq` and GITHUB_REPOSITORY.
+# Writes nothing to the repository.
+set -euo pipefail
+
+build="${1:?usage: release-plan <build>}"
+repo="${GITHUB_REPOSITORY:?}"
+here="$(cd "$(dirname "$0")" && pwd)"
+marketplace="$(basename "$build")"
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
+
+unreleased=() changed=()
+for pack in "$build"/.claude-plugin/packs/*/; do
+  plugin="$(basename "$pack")"
+  tag="$plugin/v$(jq -er .version "$pack/.claude-plugin/plugin.json")"
+  # matching-refs lists by prefix and answers [] for none, so an API error is never read as "no tag".
+  refs="$(gh api "repos/$repo/git/matching-refs/tags/$tag" --jq '.[].ref')"
+  if ! grep -qxF "refs/tags/$tag" <<<"$refs"; then
+    unreleased+=("$plugin")
+    continue
+  fi
+  mkdir "$tmp/$plugin"
+  gh release download "$tag" --repo "$repo" --pattern "$marketplace-packs.tar.gz" --dir "$tmp/$plugin"
+  tar -xzf "$tmp/$plugin/$marketplace-packs.tar.gz" -C "$tmp/$plugin"
+  report="$("$here/skillwright" bump --marketplace "$marketplace" \
+    --changed-since "$tmp/$plugin/$marketplace" --dry-run --json)"
+  if jq -e --arg p "$plugin" '.plugins[] | select(.plugin == $p and .status == "dry-run")' \
+    <<<"$report" >/dev/null; then
+    changed+=("$plugin")
+  fi
+done
+echo "unreleased=${unreleased[*]-}"
+echo "changed=${changed[*]-}"
