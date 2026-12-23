@@ -4,9 +4,7 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
 
-const HERE = dirname(fileURLToPath(import.meta.url))
 const PARLEY = join(dirname(createRequire(import.meta.url).resolve('@osdlc/parley')), 'parley.js')
 const root = mkdtempSync(join(tmpdir(), 'decision-make-'))
 afterAll(() => rmSync(root, { recursive: true, force: true }))

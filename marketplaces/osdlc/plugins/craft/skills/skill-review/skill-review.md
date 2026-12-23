@@ -48,7 +48,8 @@ flowchart TD
 
 ## Steps
 
-1. List the skills in scope: `<plugin>/skills/<name>/<name>.md`, or the one path given.
+1. List the skills in scope: `<plugin>/skills/<name>/<name>.md`, or the one path given. List
+   the skill names of the marketplace's other plugins too, for the names check.
 2. Read each skill and grade it against the checks above. Record every failed check as a
    finding with its line.
 3. Read the set: every scope line, every call and every name. Record overlap, two-process,
@@ -56,7 +57,8 @@ flowchart TD
 4. Write the report in the shape below, one recommendation per finding: tighten, map, merge,
    split, rename, retire or document. A skill with no finding is listed as clean.
 5. With `--fix`, run `skill-author` `<path>` for each skill marked tighten or map, then grade
-   it again and update its section.
+   it again and update its section. Merge, split, rename, retire and document are left for a
+   human.
 
 ## Report
 

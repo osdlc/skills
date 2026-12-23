@@ -30,7 +30,9 @@ skill writes no page of its own.
 
 ## Steps
 
-Check, serve and answers follow [[parley-handoff]], which also says what to do if parley cannot run.
+Run the parley commands, and check, serve and read the page, as [[parley-handoff]] says. When
+parley cannot run, give the same content in the chat as it says, and take the reviewer's choice
+from the chat.
 
 1. Write the question as a choice between concrete alternatives. Name the drivers that force
    it now and the standards or principles that bound it.
@@ -68,16 +70,18 @@ Check, serve and answers follow [[parley-handoff]], which also says what to do i
      first.
    - Add a second, `text` question for what would reopen the choice, with your proposal in its
      `prompt`.
-7. Check, serve and answer comments as [[parley-handoff]] steps 2 and 3 say. On a revision keep
-   every id.
-8. On the verdict, mark the answers read as [[parley-handoff]] step 4 says. Choose the option the
+7. Check the document, serve it, give the link and answer each comment as [[parley-handoff]]
+   says.
+8. On the verdict, mark the answers read as [[parley-handoff]] says. Choose the option the
    reviewer picked, even when it differs from your recommendation, and say why the others lost in
    one line each.
-   If the verdict is `changes-requested`, revise the document and return to step 7.
+   If the verdict is `changes-requested`, revise the document with `parley set` and
+   `parley remove`, so every id stays, and return to step 7. Keep the server and listener that
+   are already running.
 9. Write the decision record from the digest: the question, drivers, facts, Prior art, criteria,
    options, choice, the reopen conditions the reviewer settled, and the consequences. The
    consequences name what changes now, what work it creates, and which entities it supersedes or
-   amends. Stop the server as [[parley-handoff]] step 5 says.
+   amends. Stop the server as [[parley-handoff]] says.
 
 ## Grading
 
@@ -87,7 +91,7 @@ Check, serve and answers follow [[parley-handoff]], which also says what to do i
   verdict: adopt, borrow or reject.
 - At least one option comes from prior art, or the decision says none was found.
 - Every option has a cost, a foreclosure, and a score per criterion.
-- The page passes `parley check`, and the options are the options of one `single` question with
+- When parley runs, the page passes `parley check`, and the options are the options of one `single` question with
   `recommended` set.
 - The criteria appear in a `tradeoffs` block, before the options in the document.
 - The record uses the reviewer's answer, and names what would reopen the choice.
