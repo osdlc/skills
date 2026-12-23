@@ -47,9 +47,10 @@ flowchart TD
    folder, and the folders of the Known kinds in [[scenario-format]]. Use those kinds, prefixes
    and fields as written; never invent your own. Get the user's agreement before writing it.
 3. **Read the sources.** Read the product's design docs and requirements, its existing UX findings
-   and user reports, and use the app itself. In a project with sdlc planning records
-   (`docs/planning/`), read its products, drivers, capabilities, decisions, principles, standards,
-   notes (research and analysis among them) and frictions. List the product's areas as you go.
+   and user reports, and use the app itself. In a project that keeps planning records, such as
+   sdlc's `docs/planning/`, read its products, drivers, capabilities, decisions, principles,
+   standards, notes (research and analysis among them) and frictions. List the product's areas
+   as you go.
 4. **Define personas first.** Reuse a persona the corpus has. Add one only when no persona
    fits, and give it what it knows, how it works and what limits it.
 5. **Write each scenario** from the template. Name the persona, the Starting point (fixture or
