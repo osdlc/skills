@@ -1,31 +1,55 @@
 # Publishes the plugins built from this vault to osdlc/marketplace.
 #
-# It builds the packs with the pinned skillwright, checks out osdlc/marketplace,
+# It bundles the skills' scripts from npm (scripts/bundle-scripts.ts), builds the
+# packs with the pinned skillwright, checks out osdlc/marketplace,
 # replaces each built plugin's packs and manifest entries there
 # (scripts/publish-marketplace.mjs), and runs the marketplace's own
 # validate.mjs on the result. Every other plugin in the marketplace, such as
 # sdlc, is left as it is.
 #
-# - On a pull request it is a dry run: it prints what would change and pushes
-#   nothing.
-# - A manual run (workflow_dispatch) with `open_pr` set opens a release pull
-#   request on osdlc/marketplace. Merging it, which publishes, stays with the
-#   owner. Without `open_pr` a manual run is a dry run too.
+# It also packs each plugin into archives that Claude takes as an upload
+# (scripts/pack-archives.mjs), for a GitHub release in this repository.
 #
-# Prerequisite for `open_pr`, set by the owner: the repository secret
+# - On a pull request it is a dry run: it prints what would change and pushes
+#   nothing. The run's `archives` artifact holds the archives.
+# - On a push to main, per plugin:
+#   - its version has no <plugin>/v<version> tag: it makes that GitHub release,
+#     with the archives as its assets. Only while the repository variable
+#     MARKETPLACE_PUBLISHING is `on`, it also opens the osdlc/marketplace pull
+#     request;
+#   - its version is released but its packs have changed since: it opens or
+#     updates a pull request here that raises the version (skillwright bump).
+#     Merging that pull request releases it.
+# - A manual run (workflow_dispatch) does what its inputs say, whatever the
+#   variable is: `open_pr` opens the marketplace pull request, `release` makes
+#   the GitHub releases (from main only). With neither it is a dry run. Use
+#   `open_pr` for a version that was released while the variable was off.
+#
+# Merging the osdlc/marketplace pull request, which publishes there, always
+# stays with the owner.
+#
+# Prerequisite for either pull request, set by the owner: the repository secret
 # RELEASE_PLZ_APP_PRIVATE_KEY, the private key of the osdlc-release GitHub App,
-# and that App installed on osdlc/marketplace. osdlc/skillwright and
-# osdlc/sitroom use the same App.
+# and that App installed on osdlc/marketplace and on this repository.
+# osdlc/skillwright and osdlc/sitroom use the same App. The GitHub releases need
+# neither. Without the secret, a push to main warns instead of opening the
+# version pull request.
 #
 # Every action is pinned to a commit SHA; the comment names its release.
 name: publish
 
 on:
   pull_request:
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       open_pr:
         description: Open a release pull request on osdlc/marketplace
+        type: boolean
+        default: false
+      release:
+        description: Make the GitHub release of every plugin version that has none
         type: boolean
         default: false
 
@@ -37,19 +61,56 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-latest
+    outputs:
+      unreleased: ${{ steps.plan.outputs.unreleased }}
+      changed: ${{ steps.plan.outputs.changed }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: 22
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+      - name: Bundle the skills' scripts
+        run: |
+          bun install --frozen-lockfile
+          bun run bundle
       - name: Build the packs
         run: scripts/skillwright build --yes
 
+      - name: Pack the archives
+        run: node scripts/pack-archives.mjs dist/osdlc archives
+      - name: What is there to release
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/release-plan dist/osdlc | tee -a "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: archives
+          path: archives/
+
+  marketplace:
+    needs: build
+    runs-on: ubuntu-latest
+    env:
+      OPEN_PR: ${{ inputs.open_pr || (github.event_name == 'push' && vars.MARKETPLACE_PUBLISHING == 'on' && needs.build.outputs.unreleased != '') }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: archives
+          path: archives
+      - name: Unpack the packs
+        run: mkdir dist && tar -xzf archives/osdlc-packs.tar.gz -C dist
+
       - name: Token for osdlc/marketplace
         id: app-token
-        if: inputs.open_pr
+        if: env.OPEN_PR == 'true'
         uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
         with:
           client-id: Iv23liYTGAl78fzN8YWm
@@ -78,9 +139,11 @@ jobs:
           git add -A
           git status --short | awk '{print $1}' | sort | uniq -c
           git diff --cached --stat | tail -1
+          echo "Skills this would remove from the marketplace:"
+          git diff --cached --no-renames --diff-filter=D --name-only -- '.claude-plugin/packs/*/skills/*/SKILL.md'
 
       - name: Open the release pull request
-        if: inputs.open_pr
+        if: env.OPEN_PR == 'true'
         working-directory: marketplace
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
@@ -103,4 +166,98 @@ jobs:
           git commit -q -m "release: $plugins" -m "Built from osdlc/skills@$SOURCE."
           git push -u origin "$branch"
           body="Publishes $plugins, built by skillwright from [osdlc/skills@${SOURCE:0:12}](https://github.com/osdlc/skills/commit/$SOURCE). Merging publishes it."
+          removed=$(git diff --no-renames --diff-filter=D --name-only origin/main HEAD -- '.claude-plugin/packs/*/skills/*/SKILL.md' | sed 's/^/- /')
+          if [ -n "$removed" ]; then
+            body="$body"$'\n\n**Merging removes these skills from the marketplace:**\n\n'"$removed"
+          fi
           gh api repos/osdlc/marketplace/pulls -f title="release: $plugins" -f head="$branch" -f base=main -f body="$body" --jq .html_url
+
+  release:
+    needs: build
+    if: >-
+      github.ref == 'refs/heads/main' && needs.build.outputs.unreleased != ''
+      && (inputs.release || github.event_name == 'push')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: archives
+          path: archives
+      - name: Make the GitHub releases
+        working-directory: archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PLUGINS: ${{ needs.build.outputs.unreleased }}
+        run: |
+          sha256sum --check SHA256SUMS
+          for plugin in $PLUGINS; do
+            archive=$(ls "$plugin"-*.tar.gz | grep -E "^$plugin-[0-9][^/]*\.tar\.gz$")
+            version=${archive#"$plugin-"}
+            version=${version%.tar.gz}
+            tag="$plugin/v$version"
+            cat > ../notes.md <<EOF
+          Built by skillwright from $GITHUB_SHA.
+
+          - **Claude, the whole plugin**: download \`$plugin-$version.zip\` and add it in Customize > Plugins > Add > Upload plugin.
+          - **Claude, one skill**: upload a \`$plugin-$version-skill-<name>.zip\` in Customize > Skills. A skill that needs the plugin's shared files has no zip.
+          - **Claude Code, one session**: \`claude --plugin-url https://github.com/$GH_REPO/releases/download/$tag/$plugin-$version.zip\`
+          - **Codex, Cursor and Pi**: \`osdlc-packs.tar.gz\` holds the packs for every harness.
+          EOF
+            gh release create "$tag" --target "$GITHUB_SHA" --title "$plugin v$version" \
+              --notes-file ../notes.md "$plugin-$version".* "$plugin-$version"-skill-*.zip \
+              osdlc-packs.tar.gz SHA256SUMS
+          done
+
+  version-pr:
+    needs: build
+    if: github.event_name == 'push' && needs.build.outputs.changed != ''
+    runs-on: ubuntu-latest
+    env:
+      HAS_KEY: ${{ secrets.RELEASE_PLZ_APP_PRIVATE_KEY != '' }}
+    steps:
+      - name: No App key
+        if: env.HAS_KEY != 'true'
+        env:
+          PLUGINS: ${{ needs.build.outputs.changed }}
+        run: echo "::warning::$PLUGINS changed since the last release. RELEASE_PLZ_APP_PRIVATE_KEY is not set, so raise the version by hand with scripts/skillwright bump."
+      # The App's token, not the workflow's: a pull request that the workflow's
+      # token opens starts no CI.
+      - name: Token for this repository
+        id: app-token
+        if: env.HAS_KEY == 'true'
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          client-id: Iv23liYTGAl78fzN8YWm
+          private-key: ${{ secrets.RELEASE_PLZ_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: env.HAS_KEY == 'true'
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+      - name: Open or update the version pull request
+        if: env.HAS_KEY == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          PLUGINS: ${{ needs.build.outputs.changed }}
+        run: |
+          for plugin in $PLUGINS; do
+            scripts/skillwright bump "$plugin" --marketplace osdlc --patch --yes
+          done
+          title="release: raise the version of $PLUGINS"
+          branch=release/version
+          git config user.name "osdlc-release[bot]"
+          git config user.email "osdlc-release[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git commit -q -a -m "$title"
+          git push --force origin "$branch"
+          body="The packs changed since the last release. Merging this releases them: the publish workflow makes the GitHub release, and opens the osdlc/marketplace pull request if that is switched on. The next push to main rewrites this branch, so for a minor or major version close this and run \`scripts/skillwright bump <plugin> --minor\` in a pull request of your own."
+          number=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&head=${GITHUB_REPOSITORY_OWNER}:$branch" --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/pulls/$number" -f title="$title" -f body="$body" --jq .html_url
+          else
+            gh api "repos/$GITHUB_REPOSITORY/pulls" -f title="$title" -f head="$branch" -f base=main -f body="$body" --jq .html_url
+          fi
