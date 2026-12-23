@@ -1,6 +1,6 @@
 ---
 description: "Script-free skills for the software development lifecycle: each one a terse description of one process, done the way we want it done. Portable to any harness and any repo; sdlc links them in and adds the deterministic tail."
-version: 0.9.0
+version: 0.10.0
 cursor:
   naming: bare
 ---
