@@ -55,8 +55,9 @@ flowchart TD
 2. **Prepare the project.** Read the setup from the checkout you work in, where the corpus
    is, and run its commands in each build copy; an older build may lack the setup keys. Use
    the first source that answers, and say in the round record which one you used:
-   1. The `sdlc.yaml` closest to the corpus, walking up from the corpus folder, if one
-      exists: the `workflows:` keys in [Workflow keys](#workflow-keys).
+   1. A workflow file that names the setup and serve steps, closest to the corpus, walking up
+      from the corpus folder, if one exists. For sdlc's `sdlc.yaml`, these are the `workflows:`
+      keys in [Workflow keys](#workflow-keys).
    2. The project's own docs and manifests: the scenario README, README, CLAUDE.md or
       AGENTS.md, package.json scripts, justfile, Makefile, compose files.
    3. A scan of the code. Record each guess in the round record as a skill gap.
@@ -83,7 +84,8 @@ flowchart TD
 
 ## Workflow keys
 
-Named workflows under `workflows:` in `sdlc.yaml`. Any name is allowed. Each is a list of
+The keys for a project that uses sdlc's `sdlc.yaml`; another task runner's file names the same
+two steps in its own form. Named workflows under `workflows:` in `sdlc.yaml`. Any name is allowed. Each is a list of
 steps; a plain string is a shell command, run from the folder that holds that `sdlc.yaml`, and
 `run: <name>` splices in another workflow's steps.
 
@@ -199,7 +201,8 @@ For a web app:
 
 ## Test environment
 
-A project with a scenario README, one persona, one scenario, a fixture and an `sdlc.yaml` beside the
-corpus with `scenario-setup` and `scenario-serve`. Give a fresh agent only this skill, the repo
+A project with a scenario README, one persona, one scenario, a fixture and a workflow file beside the
+corpus that names the setup and serve steps, such as an `sdlc.yaml` with `scenario-setup` and
+`scenario-serve`. Give a fresh agent only this skill, the repo
 root, one scenario id, a scratch folder and a port range, and tell it to write nothing into the
 repo. Its list of guesses is the list of skill gaps.
