@@ -50,8 +50,8 @@ flowchart TD
    - `violation`: the file clearly breaks the rule.
    - `tension`: the file follows the words and defeats the reason, or two readers would disagree.
    - `drift`: the rule no longer fits. Its scope matches no file, misses files it plainly governs,
-     or names things that are gone. - `clean`: nothing breaks the rule. Return the number of files
-     checked.
+     or names things that are gone.
+   - `clean`: nothing breaks the rule. Return the number of files checked.
 
 4. Give all the documents to one read-only subagent, to find pairs that contradict or repeat each
    other.
