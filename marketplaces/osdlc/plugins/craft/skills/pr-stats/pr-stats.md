@@ -59,7 +59,6 @@ Inputs: a PR number, or a checkout with the commits to measure; `git` always, `g
    any trailing HTML-comment footer lines (a `<!-- sdlc-lease: ... -->` footer stays last),
    otherwise at the end. It edits the PR body on GitHub, so confirm with the user first unless
    they asked for it. A failure to write is not a failure of the review: say so and go on.
-5. Apply `after`.
 
 ## Prep: what a reviewer should read
 
