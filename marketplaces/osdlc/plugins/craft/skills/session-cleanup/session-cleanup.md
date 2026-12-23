@@ -55,7 +55,7 @@ Quote every value, because branch names can hold shell characters.
    - `<tip>`: `git rev-parse --verify --quiet refs/heads/<branch>`.
    - `<remote-tip>`: `git rev-parse --verify --quiet refs/remotes/<remote>/<branch>`. A non-zero
      exit means that there is no remote copy, so skip what concerns it.
-3. Run the checks in [[only-here]]. Any hit blocks. With `--keep-branch`, go on to step 5.
+3. Run the checks in [[worktree-only-work]]. Any hit blocks. With `--keep-branch`, go on to step 5.
 4. Prove that `<tip>` landed, and `<remote-tip>` too when it differs. One proof is enough for each.
    - **Merged:** `git merge-base --is-ancestor <sha> refs/remotes/<remote>/<default>` exits 0.
    - **Squashed or rebased:** the code host shows a merged pull request into `<default>` whose head

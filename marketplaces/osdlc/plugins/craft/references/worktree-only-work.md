@@ -1,8 +1,10 @@
-# Work that exists only here
+# Work that exists only in a worktree
 
-Each check guards something that removing the worktree or the branch would lose. Any hit blocks with
-the reason shown. The checks that run in `<worktree>` are skipped when there is no separate
-worktree, or when its folder is gone (`git worktree list --porcelain` shows it as `prunable`).
+Each check guards something that the removal would lose. `<main>` is the main checkout, `<branch>`
+is the branch being judged, `<worktree>` is the worktree that holds it, and `<tip>` is the branch's
+commit. Any hit means that the worktree and its branch stay, for the reason shown. The checks that
+run in `<worktree>` are skipped when there is no separate worktree, or when its folder is gone
+(`git worktree list --porcelain` shows it as `prunable`).
 
 - **`uncommitted`:** `git -C <worktree> status --porcelain --untracked-files=all` prints anything.
 - **`hidden-edits`:** `git -C <worktree> ls-files -v | grep '^[a-zS]'` prints anything. These files
