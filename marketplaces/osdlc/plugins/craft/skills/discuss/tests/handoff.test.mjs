@@ -12,6 +12,7 @@ const NOTES = [
   join(SKILLS, '..', 'references', 'parley-handoff.md'),
   join(SKILLS, 'discuss', 'discuss.md'),
   join(SKILLS, 'explain', 'explain.md'),
+  join(SKILLS, 'decision-make', 'decision-make.md'),
 ]
 
 // The child runs node on purpose: the bundle is a plain node script, whichever runner runs this test.

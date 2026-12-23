@@ -25,14 +25,14 @@ Inputs: the question in one sentence, the drivers forcing it, and any research a
 a parley document `docs/parley/<id>.json` that holds the decision as typed blocks and one question
 with a recommendation, then the reviewer's answer read back and written as a decision with context,
 prior art, options, criteria, choice, consequences, and reopen conditions, ready to record.
-the `parley` skill of the parley plugin owns the page, the server and the answers file; this
+The `parley` skill of the parley plugin owns the page, the server and the answers file; this
 skill writes no page of its own.
 
 ## Steps
 
-The parley commands are written `parley <command>`; run each as
-`node <parley skill folder>/parley.mjs <command>` from the project root, as
-the `parley` skill of the parley plugin says.
+Run the parley commands, and check, serve and read the page, as [[parley-handoff]] says. When
+parley cannot run, give the same content in the chat as it says, and take the reviewer's choice
+from the chat.
 
 1. Write the question as a choice between concrete alternatives. Name the drivers that force
    it now and the standards or principles that bound it.
@@ -70,19 +70,18 @@ the `parley` skill of the parley plugin says.
      first.
    - Add a second, `text` question for what would reopen the choice, with your proposal in its
      `prompt`.
-7. Run the parley loop from the `parley` skill of the parley plugin:
-   `parley check docs/parley/<id>.json` until it is clean, `parley serve`,
-   `parley answers <id> --wait` as a background listener, then `parley open <id>` and give the link.
-   Reply to each comment with `parley answers <id> --reply <thread id> --text "<reply>"`. On a
-   revision keep every id.
-8. On the verdict, run `parley answers <id> --mark-read`. Choose the option the reviewer picked,
-   even when it differs from your recommendation, and say why the others lost in one line each.
-   If the verdict is `changes-requested`, revise the document and return to step 7.
+7. Check the document, serve it, give the link and answer each comment as [[parley-handoff]]
+   says.
+8. On the verdict, mark the answers read as [[parley-handoff]] says. Choose the option the
+   reviewer picked, even when it differs from your recommendation, and say why the others lost in
+   one line each.
+   If the verdict is `changes-requested`, revise the document with `parley set` and
+   `parley remove`, so every id stays, and return to step 7. Keep the server and listener that
+   are already running.
 9. Write the decision record from the digest: the question, drivers, facts, Prior art, criteria,
    options, choice, the reopen conditions the reviewer settled, and the consequences. The
    consequences name what changes now, what work it creates, and which entities it supersedes or
-   amends. Stop the server with `parley stop` only if this run started it; leave it running when
-   `parley status` shows it serving other documents.
+   amends. Stop the server as [[parley-handoff]] says.
 
 ## Grading
 
@@ -92,7 +91,7 @@ the `parley` skill of the parley plugin says.
   verdict: adopt, borrow or reject.
 - At least one option comes from prior art, or the decision says none was found.
 - Every option has a cost, a foreclosure, and a score per criterion.
-- The page passes `parley check`, and the options are the options of one `single` question with
+- When parley runs, the page passes `parley check`, and the options are the options of one `single` question with
   `recommended` set.
 - The criteria appear in a `tradeoffs` block, before the options in the document.
 - The record uses the reviewer's answer, and names what would reopen the choice.
