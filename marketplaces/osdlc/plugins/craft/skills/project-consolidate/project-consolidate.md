@@ -1,5 +1,5 @@
 ---
-description: Gather everything outstanding on a project, folder or package, merge duplicates, rank it into a plan, then carry out the chosen items in a few PRs. Use for "consolidate", "maintain <package>" or a periodic sweep.
+description: Gather everything outstanding on a project, folder or package, merge duplicates, rank it into a plan, then carry out the chosen items in a few PRs. Use for "consolidate", "maintain this package" or a periodic sweep.
 argument-hint: "[<package or folder>] [--owners <owner,…>] [--do <items>] [--plan <path>] [--out <path>]"
 allowed-tools:
   - Read
