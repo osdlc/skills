@@ -1,9 +1,10 @@
 # Work that exists only in a worktree
 
-Each check guards something that removing the worktree or its branch would lose. `<main>` is the
-main checkout. Any hit means that the worktree and its branch are in use, for the reason shown. The
-checks that run in `<worktree>` are skipped when there is no separate worktree, or when its folder
-is gone (`git worktree list --porcelain` shows it as `prunable`).
+Each check guards something that the removal would lose. `<main>` is the main checkout, `<branch>`
+is the branch being judged, `<worktree>` is the worktree that holds it, and `<tip>` is the branch's
+commit. Any hit means that the worktree and its branch stay, for the reason shown. The checks that
+run in `<worktree>` are skipped when there is no separate worktree, or when its folder is gone
+(`git worktree list --porcelain` shows it as `prunable`).
 
 - **`uncommitted`:** `git -C <worktree> status --porcelain --untracked-files=all` prints anything.
 - **`hidden-edits`:** `git -C <worktree> ls-files -v | grep '^[a-zS]'` prints anything. These files
@@ -30,7 +31,7 @@ is gone (`git worktree list --porcelain` shows it as `prunable`).
 - **`detached-commits`:** a commit was made in the worktree while no branch was checked out. For
   each commit in `git -C <worktree> reflog show --format=%H HEAD`,
   `git branch --all --contains <commit>` prints a branch. One that prints nothing is lost with the
-  worktree. Commits that an amend or a rebase replaced show up here too: compare them with the
-  branch before you call them lost, and ask when unsure.
+  worktree. Commits that an amend or a rebase replaced show up here too: compare them with `<tip>`
+  before you call them lost, and ask when unsure.
 
 `git stash list` may name this branch. A stash survives cleanup, so report it and go on.

@@ -59,7 +59,7 @@ flowchart TD
      name looks like a release (`release/*`, `v1.x`); and the branches checked out in the main
      checkout and in the worktree that you run in.
    - **In use:** the head or the base of an open pull request, one that an open pull request's
-     branch contains, or checked out in a worktree with a hit in [[worktree-checks]].
+     branch contains, or checked out in a worktree with a hit in [[worktree-only-work]].
    - **Landed:** an ancestor of `origin/<default>`; or a merged pull request into it has this exact
      commit, or one that has it as an ancestor, as its head; or it has no merge commits
      (`git rev-list --count --merges origin/<default>..<commit>` is 0) and every line of
@@ -78,7 +78,7 @@ flowchart TD
    `git bundle create <file> <branch>... --not origin/<default>`, to a place the user picks.
 8. List the open pull requests again, and drop any branch that now has one. Then remove the approved
    ones from the main checkout, one at a time, and stop on the first surprise.
-   - A worktree: run [[worktree-checks]] again, then `git worktree remove <path>`, without
+   - A worktree: run [[worktree-only-work]] again, then `git worktree remove <path>`, without
      `--force`.
    - A local branch: `git update-ref -d refs/heads/<branch> <commit>`, then
      `git config --remove-section branch.<branch>`, which may fail because there is none.
