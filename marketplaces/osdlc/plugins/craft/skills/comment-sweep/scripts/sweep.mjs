@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// The mechanical half of the docs-sweep skill.
+// The mechanical half of the comment-sweep skill.
 //
 //   node sweep.mjs scan [--min-lines 4] [--budget 1500] [--exclude REGEX]... [path...]
 //   node sweep.mjs gate [<base-commit>]

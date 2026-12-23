@@ -11,7 +11,7 @@ const roots = []
 afterAll(() => roots.forEach((r) => rmSync(r, { recursive: true, force: true })))
 
 function repo(files) {
-  const root = mkdtempSync(join(tmpdir(), 'docs-sweep-'))
+  const root = mkdtempSync(join(tmpdir(), 'comment-sweep-'))
   roots.push(root)
   const run = (cmd, ...args) => spawnSync(cmd, args, { cwd: root, encoding: 'utf8' })
   const write = (path, text) => {

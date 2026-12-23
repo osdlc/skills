@@ -1,5 +1,5 @@
 export const meta = {
-  name: 'docs-sweep',
+  name: 'comment-sweep',
   description:
     'Sweep comment blocks shard by shard, then verify what was removed AND what was written',
   phases: [
@@ -13,7 +13,7 @@ export const meta = {
 }
 
 // ---------------------------------------------------------------------------
-// `args` from the docs-sweep skill:
+// `args` from the comment-sweep skill:
 //   { shards: [{ id, band, lines, files: [{ path, blocks }] }], rubric, repoRoot, base, reportOnly }
 //
 // Shards arrive disjoint by file: `sweep.mjs scan` makes them so.
@@ -84,7 +84,7 @@ const VERDICT_SCHEMA = {
 
 function sweepBrief(shard) {
   return [
-    `You are sweep shard ${shard.id} of a documentation and comment sweep.`,
+    `You are sweep shard ${shard.id} of a comment sweep.`,
     `Paths are relative to ${REPO_ROOT}. Work there.`,
     '',
     'You own these files EXCLUSIVELY. Other agents are editing other files in the',

@@ -12,15 +12,15 @@ allowed-tools:
   - AskUserQuestion
 ---
 
-# /[[docs-sweep]]
+# /[[comment-sweep]]
 
 Make a codebase's comments true. Shorter is a side effect, not the goal.
 
 Usage:
 
-- /[[docs-sweep]] sweeps the whole project.
-- /[[docs-sweep]] `packages apps/web` restricts the sweep to those paths.
-- /[[docs-sweep]] `--report-only` finds and reports, and writes nothing.
+- /[[comment-sweep]] sweeps the whole project.
+- /[[comment-sweep]] `packages apps/web` restricts the sweep to those paths.
+- /[[comment-sweep]] `--report-only` finds and reports, and writes nothing.
 
 Scope: comments in source files (not README files or guides), across a tree too big for one context.
 Not in scope: the comments of one diff or module, which is /[[comment-review]]; formatting; bugs in
@@ -90,8 +90,8 @@ flowchart TD
    - Facts restored and false claims fixed by the reviews.
    - Lines removed and added, from `git diff --shortstat <base>`, and the edits checked by hand.
 
-End with `DOCS-SWEEP-DONE files=<n> removed=<n> added=<n> corrected=<n> declined=<n>`, or
-`DOCS-SWEEP-ERROR reason="<why>"` if a step could not finish.
+End with `COMMENT-SWEEP-DONE files=<n> removed=<n> added=<n> corrected=<n> declined=<n>`, or
+`COMMENT-SWEEP-ERROR reason="<why>"` if a step could not finish.
 
 ## Grading
 
