@@ -1,6 +1,7 @@
 # Hand a document to parley
 
-/[[discuss]] and /[[explain]] share these steps. The skill works without parley.
+/[[discuss]], /[[explain]] and /[[decision-make]] follow these steps. The skill works without
+parley.
 
 ## When parley cannot run
 

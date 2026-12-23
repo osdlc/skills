@@ -1,5 +1,5 @@
 ---
-description: Review one skill or a whole plugin against the skill-author checks and each other, and recommend what to tighten, merge, split or retire. Read-only unless --fix.
+description: Review one skill or a whole plugin against the skill-author checks and each other, and recommend what to tighten, merge, split, rename or retire. Read-only unless --fix.
 allowed-tools:
   - Read
   - Glob
@@ -33,6 +33,8 @@ Across the set:
 - **Two processes.** More than about twelve steps or map nodes. Recommend a split.
 - **Orphans.** A skill nothing calls and no note documents. Recommend retire or document.
 - **Vocabulary.** One thing named two ways across skills. Recommend the one name.
+- **Names.** A skill whose name does not say its process, or whose name another plugin in the
+  same marketplace also uses. Recommend a rename.
 
 ```mermaid
 flowchart TD
@@ -49,10 +51,10 @@ flowchart TD
 1. List the skills in scope: `<plugin>/skills/<name>/<name>.md`, or the one path given.
 2. Read each skill and grade it against the checks above. Record every failed check as a
    finding with its line.
-3. Read the set: every scope line and every call. Record overlap, two-process, orphan and
-   vocabulary findings.
+3. Read the set: every scope line, every call and every name. Record overlap, two-process,
+   orphan, vocabulary and name findings.
 4. Write the report in the shape below, one recommendation per finding: tighten, map, merge,
-   split, retire or document. A skill with no finding is listed as clean.
+   split, rename, retire or document. A skill with no finding is listed as clean.
 5. With `--fix`, run `skill-author` `<path>` for each skill marked tighten or map, then grade
    it again and update its section.
 
@@ -64,6 +66,7 @@ flowchart TD
 
 ## The set
 - merge: <a> + <b> — <one process they share>
+- rename: <d> → <new name> — <why the old name misleads or collides>
 - retire: <c> — nothing calls it
 ```
 
