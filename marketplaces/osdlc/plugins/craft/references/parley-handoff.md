@@ -5,9 +5,9 @@ skill works without parley.
 
 ## When parley cannot run
 
-Parley ships inside craft. If it cannot run, for example when there is no node, do not write the
-parley JSON. Give the same content as plain text or a markdown page in the chat, and continue; do
-not stop.
+Parley is a plugin of its own. If it is not installed or cannot run, for example when there is no
+node, do not write the parley JSON. Give the same content as plain text or a markdown page in the
+chat, and continue; do not stop.
 
 ## Commands
 
