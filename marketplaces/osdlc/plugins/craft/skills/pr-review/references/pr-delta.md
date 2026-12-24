@@ -2,7 +2,7 @@
 
 For PR targets whose last review covered an older head (`last != head`). A delta review answers
 two questions, in this order: what changed since the last review, and is the whole changeset still
-sound.
+sound. /[[code-review]] does the judging; the sections below are the brief it gets.
 
 ## Get the delta
 
@@ -24,8 +24,8 @@ sound.
   state `read`. Never raise a declined finding again unless the delta changed its code so it is true
   in a new way; then say what changed. A `fixed` finding needs only a check that it did not regress.
 - Judge "large" on the delta, not the whole change. When the branch moved forward, run
-  `node <pr-stats-dir>/code-stats.mjs prep --base <last> --head <head>` and split a large delta into
-  groups as for a full review. After a rebase or amend, review in one pass. The re-read of the whole
+  `code-stats prep` with `--base <last> --head <head>` and split a large delta into groups as for a
+  full review. After a rebase or amend, review in one pass. The re-read of the whole
   changeset is always one pass.
 
 The bar is the same as a full review. A finding is not new because the delta is small, and it is
