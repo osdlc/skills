@@ -1,29 +1,29 @@
 # Publishes the plugins built from this vault to osdlc/marketplace.
 #
 # It bundles the skills' scripts from npm (scripts/bundle-scripts.ts), builds the
-# packs with the pinned skillwright, checks out osdlc/marketplace,
-# replaces each built plugin's packs and manifest entries there
-# (scripts/publish-marketplace.mjs), and runs the marketplace's own
-# validate.mjs on the result. Every other plugin in the marketplace, such as
-# sdlc, is left as it is.
+# packs with the pinned skillwright, and packs them into archives
+# (scripts/pack-archives.mjs) for a GitHub release in this repository.
 #
-# It also packs each plugin into archives that Claude takes as an upload
-# (scripts/pack-archives.mjs), for a GitHub release in this repository.
+# osdlc/marketplace lists which release of each plugin it carries. This checks
+# it out, points its list at the release here, and runs its own assemble.mjs and
+# validate.mjs, which fetch the release and check it beside the other plugins.
 #
 # - On a pull request it is a dry run: it prints what would change and pushes
-#   nothing. The run's `archives` artifact holds the archives.
+#   nothing. The marketplace is assembled from this build's archive, not from a
+#   release. The run's `archives` artifact holds the archives.
 # - On a push to main, per plugin:
 #   - its version has no <plugin>/v<version> tag: it makes that GitHub release,
-#     with the archives as its assets. Only while the repository variable
-#     MARKETPLACE_PUBLISHING is `on`, it also opens the osdlc/marketplace pull
+#     with the archives as its assets. While the repository variable
+#     MARKETPLACE_PUBLISHING is `on`, it then opens the osdlc/marketplace pull
 #     request;
 #   - its version is released but its packs have changed since: it opens or
 #     updates a pull request here that raises the version (skillwright bump).
 #     Merging that pull request releases it.
 # - A manual run (workflow_dispatch) does what its inputs say, whatever the
 #   variable is: `open_pr` opens the marketplace pull request, `release` makes
-#   the GitHub releases (from main only). With neither it is a dry run. Use
-#   `open_pr` for a version that was released while the variable was off.
+#   the GitHub releases (from main only). With neither it is a dry run.
+#   `open_pr` sends every plugin here at its current version, which must have a
+#   release. Use it for one that was released while the variable was off.
 #
 # Merging the osdlc/marketplace pull request, which publishes there, always
 # stays with the owner.
@@ -92,12 +92,15 @@ jobs:
           path: archives/
 
   marketplace:
-    needs: build
+    # After the release, which the marketplace downloads. The release job is skipped on a dry run.
+    needs: [build, release]
+    if: >-
+      !cancelled() && needs.build.result == 'success'
+      && (needs.release.result == 'success' || needs.release.result == 'skipped')
     runs-on: ubuntu-latest
     env:
       OPEN_PR: ${{ inputs.open_pr || (github.event_name == 'push' && vars.MARKETPLACE_PUBLISHING == 'on' && needs.build.outputs.unreleased != '') }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: 22
@@ -105,9 +108,6 @@ jobs:
         with:
           name: archives
           path: archives
-      - name: Unpack the packs
-        run: mkdir dist && tar -xzf archives/osdlc-packs.tar.gz -C dist
-
       - name: Token for osdlc/marketplace
         id: app-token
         if: env.OPEN_PR == 'true'
@@ -126,8 +126,37 @@ jobs:
           token: ${{ steps.app-token.outputs.token || github.token }}
           path: marketplace
 
-      - name: Copy the packs into the marketplace
-        run: node scripts/publish-marketplace.mjs dist/osdlc marketplace
+      - name: Assemble the marketplace
+        id: assemble
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASED: ${{ inputs.open_pr != true && needs.build.outputs.unreleased || '' }}
+        run: |
+          set -euo pipefail
+          mkdir build && tar -xzf archives/osdlc-packs.tar.gz -C build
+          args=() plugins=""
+          for pack in build/osdlc/.claude-plugin/packs/*/; do
+            name=$(basename "$pack")
+            version=$(jq -er .version "$pack/.claude-plugin/plugin.json")
+            if [ "$OPEN_PR" != true ]; then
+              if jq -e --arg p "$name" 'has($p)' marketplace/plugins.json > /dev/null; then
+                args+=(--archive "$name=archives/osdlc-packs.tar.gz")
+              else
+                echo "::notice::osdlc/marketplace does not list $name yet; its first release adds it"
+              fi
+              continue
+            fi
+            # A push sends only what it released. A manual run sends every plugin.
+            if [ -n "$RELEASED" ] && [[ " $RELEASED " != *" $name "* ]]; then continue; fi
+            tag="$name/v$version"
+            # The released archive's checksum: a rebuild of the same packs can differ in bytes.
+            sha256=$(gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern SHA256SUMS --output - \
+              | awk '$2 == "osdlc-packs.tar.gz" { print $1 }')
+            args+=(--set "$name" "$GITHUB_REPOSITORY" "$tag" "$sha256")
+            plugins="${plugins:+$plugins, }$name v$version"
+          done
+          node marketplace/scripts/assemble.mjs "${args[@]}"
+          echo "plugins=$plugins" >> "$GITHUB_OUTPUT"
 
       - name: Validate the marketplace
         working-directory: marketplace
@@ -148,29 +177,24 @@ jobs:
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           SOURCE: ${{ github.sha }}
+          PLUGINS: ${{ steps.assemble.outputs.plugins }}
         run: |
           if git diff --cached --quiet; then
-            echo "osdlc/marketplace already matches this build; nothing to publish"
+            echo "osdlc/marketplace already carries $PLUGINS; nothing to publish"
             exit 0
           fi
-          plugins=""
-          for p in ../dist/osdlc/.claude-plugin/packs/*/; do
-            name=$(basename "$p")
-            version=$(node -p "require('$p/.claude-plugin/plugin.json').version")
-            plugins="${plugins:+$plugins, }$name v$version"
-          done
           branch="release/skills-${SOURCE:0:12}"
           git config user.name "osdlc-release[bot]"
           git config user.email "osdlc-release[bot]@users.noreply.github.com"
           git switch -c "$branch"
-          git commit -q -m "release: $plugins" -m "Built from osdlc/skills@$SOURCE."
+          git commit -q -m "release: $PLUGINS" -m "Released by osdlc/skills."
           git push -u origin "$branch"
-          body="Publishes $plugins, built by skillwright from [osdlc/skills@${SOURCE:0:12}](https://github.com/osdlc/skills/commit/$SOURCE). Merging publishes it."
+          body="Publishes $PLUGINS, released by [osdlc/skills](https://github.com/osdlc/skills/releases). plugins.json names the release, and scripts/assemble.mjs built the rest from it. Merging publishes it."
           removed=$(git diff --no-renames --diff-filter=D --name-only origin/main HEAD -- '.claude-plugin/packs/*/skills/*/SKILL.md' | sed 's/^/- /')
           if [ -n "$removed" ]; then
             body="$body"$'\n\n**Merging removes these skills from the marketplace:**\n\n'"$removed"
           fi
-          gh api repos/osdlc/marketplace/pulls -f title="release: $plugins" -f head="$branch" -f base=main -f body="$body" --jq .html_url
+          gh api repos/osdlc/marketplace/pulls -f title="release: $PLUGINS" -f head="$branch" -f base=main -f body="$body" --jq .html_url
 
   release:
     needs: build

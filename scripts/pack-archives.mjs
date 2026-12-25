@@ -9,7 +9,8 @@
 //                                      `claude --plugin-dir` and `--plugin-url`
 //   <plugin>-<version>.tar.gz          the same files, for tools that take a tarball
 //   <plugin>-<version>-skill-<s>.zip   one skill, for Claude's "Upload skill"
-//   <marketplace>-packs.tar.gz         the whole build, every harness
+//   <marketplace>-packs.tar.gz         the whole build, every harness, with LICENSE and NOTICE at
+//                                      the top. osdlc/marketplace is assembled from this file.
 //   SHA256SUMS                         the checksum of each file above
 //
 // Claude's uploads take a zip, not a tarball. A plugin archive holds one folder named after the
@@ -142,7 +143,10 @@ export function pack(build, out) {
       }
     }
     const marketplace = basename(build)
-    tar(join(out, `${marketplace}-packs.tar.gz`), dirname(build), marketplace)
+    const whole = join(stage, 'whole', marketplace)
+    cpSync(build, whole, { recursive: true })
+    for (const f of ['LICENSE', 'NOTICE']) copyFileSync(join(ROOT, f), join(whole, f))
+    tar(join(out, `${marketplace}-packs.tar.gz`), dirname(whole), marketplace)
     report.push(`${marketplace}-packs.tar.gz`)
   } finally {
     rmSync(stage, { recursive: true, force: true })
