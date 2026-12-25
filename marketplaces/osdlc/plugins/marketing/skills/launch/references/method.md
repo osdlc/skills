@@ -11,7 +11,7 @@ with the owner's review.
 | 1    | `questions`    | `post-questions.md` | none                                                   | `voice`, `posts`             |
 | 1    | `advantages`   | `advantages.md`     | none                                                   | Every claim anywhere         |
 | 1    | `channels`     | `channels.md`       | none                                                   | `posts`, the order of launch |
-| 2    | `voice`        | `voice.md`          | `questions`                                            | `slides`, `posts`, the site  |
+| 2    | `voice`        | `voice.md`          | `questions`, `advantages`                              | `slides`, `posts`, the site  |
 | 2    | `comparison`   | `comparison.md`     | `questions`, `advantages`                              | `site-outline`               |
 | 3    | `site-outline` | `site-outline.md`   | `advantages`, `comparison`                             | Building the site            |
 | 3    | `slides`       | `slides.md`         | `advantages`, `voice`                                  | Talks and demos              |
@@ -108,7 +108,8 @@ Draft:
 2. Settle who speaks in posts and who speaks on the site. A named person is trusted more in
    communities; an organization with no history reads as a company with nobody behind it.
 3. Start from the template's default rules. Add the owner's banned words and tone references.
-4. Give every rule at least one do and don't pair, written about this product.
+4. Give every rule at least one do and don't pair, written about this product. A Do example claims
+   only kept, shipped rows of `advantages.md`.
 
 Acceptance criteria:
 

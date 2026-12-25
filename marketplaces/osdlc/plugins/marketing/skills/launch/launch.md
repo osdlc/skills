@@ -1,6 +1,6 @@
 ---
 description: "Plan and draft a product launch: name check, advantages, channels, voice, comparison, site outline, slides and first posts, each approved by the owner. Use to announce, launch or market a product."
-argument-hint: "plan | draft <deliverable> | status [folder]"
+argument-hint: "plan | draft <deliverable> [folder] | status [folder]"
 allowed-tools:
   - Read
   - Write
@@ -50,7 +50,9 @@ that holds this note.
    organization.
 2. Pick the folder. Use `docs/marketing/` only when the repository is private
    (`gh repo view --json visibility`, or ask) and the owner says that it stays private, because its
-   history goes public with it. Otherwise ask for a private folder outside the repository.
+   history goes public with it. Check too that nothing publishes `docs/`: a GitHub Pages or docs site
+   built from a private repository can be public. Otherwise ask for a private folder outside the
+   repository.
 3. Copy the templates there. Fill in `{product}` and the README's fields, and leave an existing file
    as it is. If the folder already has another README, ask for a different one.
 4. If the owner tracks work somewhere private, offer to add one item per deliverable, with its
@@ -60,7 +62,8 @@ that holds this note.
 ## Draft
 
 Find the folder first: the given path, else `docs/marketing/`, else ask. If it has no launch README,
-say that `plan` comes first.
+say that `plan` comes first. If it is in a repository that is now public, stop and tell the owner
+before you write anything there.
 
 1. Read the deliverable's section of [[method]], its file and its inputs. If an input is not
    approved, name it, and ask whether to draft with the gap marked `[open: …]` or to stop.
