@@ -46,7 +46,8 @@ review whose branch moved forward (the whole-changeset findings still go in). Ke
 that carry a finding, then add the files with the largest change until the diff text reaches 200,000
 characters. That cap keeps the page small; parley's size budget holds the limits parley itself
 enforces. List every file left out in the `summary` block as `N more files, +A -R, not shown` so the
-reviewer knows the diff is partial. `code-stats prep` (step 4) gives the per-file line counts.
+reviewer knows the diff is partial. The `code-stats prep` manifest from /[[code-review]] gives the
+per-file line counts.
 
 ### The questions
 

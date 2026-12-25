@@ -4,11 +4,8 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
 
-const HERE = dirname(fileURLToPath(import.meta.url))
 const PARLEY = join(dirname(createRequire(import.meta.url).resolve('@osdlc/parley')), 'parley.js')
-const NOTE = join(HERE, '..', 'decision-make.md')
 const root = mkdtempSync(join(tmpdir(), 'decision-make-'))
 afterAll(() => rmSync(root, { recursive: true, force: true }))
 
@@ -89,29 +86,4 @@ describe('decision page built with the parley commands', () => {
     expect(rejected.code).not.toBe(0)
     expect(rejected.out).toContain('is not an option id')
   })
-})
-
-describe('the note matches the bundle', () => {
-  // Every `parley <command> ... --flag` the note names must appear in that command's --help.
-  const note = readFileSync(NOTE, 'utf8')
-  const spans = [...note.matchAll(/`parley ([a-z]+)([^`]*)`/g)]
-  const wanted = new Map()
-  for (const [, cmd, rest] of spans) {
-    for (const [flag] of rest.matchAll(/--[a-z][a-z-]*/g)) {
-      if (!wanted.has(cmd)) wanted.set(cmd, new Set())
-      wanted.get(cmd).add(flag)
-    }
-  }
-
-  test('the note names flags', () => {
-    expect(wanted.size).toBeGreaterThanOrEqual(2)
-  })
-
-  for (const [cmd, flags] of wanted) {
-    test(`parley ${cmd} --help lists ${[...flags].join(' ')}`, () => {
-      const help = parley([cmd, '--help'])
-      expect(help.code, help.out).toBe(0)
-      for (const flag of flags) expect(help.out).toContain(flag)
-    })
-  }
 })

@@ -60,14 +60,47 @@ To try a change in Claude Code, add the build as a marketplace:
 
 ## Publishing
 
-The [publish workflow](./.github/workflows/publish.yml) builds the packs, copies each built plugin
-into a checkout of osdlc/marketplace with
-[`scripts/publish-marketplace.mjs`](./scripts/publish-marketplace.mjs), and runs the marketplace's
-own checks. Other plugins there, such as `sdlc`, are left as they are.
+The [publish workflow](./.github/workflows/publish.yml) publishes a plugin in two places:
 
-- On every pull request it is a dry run and shows what would change.
-- Run it by hand with `open_pr` to open a release pull request on osdlc/marketplace. Merging that
-  pull request publishes. Raise the plugin's `version` in its note first.
+- **A GitHub release here**, tagged `<plugin>/v<version>`, with the archives below.
+- **osdlc/marketplace**: it copies each built plugin into a checkout with
+  [`scripts/publish-marketplace.mjs`](./scripts/publish-marketplace.mjs), runs the marketplace's
+  own checks and opens a pull request there. Merging that pull request publishes. Other plugins
+  there, such as `sdlc`, are left as they are. The pull request lists any skill it would remove.
+
+On a pull request it is a dry run. On a push to main:
+
+1. A plugin whose version has no release gets the GitHub release, and the marketplace pull request
+   if the repository variable `MARKETPLACE_PUBLISHING` is `on`.
+2. A plugin whose packs changed since its release gets a pull request here that raises its patch
+   version, made with `skillwright bump`. Merging it leads to step 1. For a minor or major
+   version, run `scripts/skillwright bump <plugin> --minor` in a pull request of your own.
+
+**Leave `MARKETPLACE_PUBLISHING` unset until craft's move is done.** The marketplace holds craft
+skills that are not here yet, and publishing would remove them for everyone who has craft
+installed. The marketplace's README also says that each sdlc release from sksizer/dev replaces that
+repository's contents, so dev must stop writing craft there first.
+
+A manual run takes `open_pr` for the marketplace pull request and `release` for the GitHub
+releases, whatever the variable is. Use `open_pr` once for a version that was released while the
+variable was off.
+
+### Archives
+
+[`scripts/pack-archives.mjs`](./scripts/pack-archives.mjs) makes them from a build, and each GitHub
+release carries them as its assets. Claude's uploads take a zip, so use the zips there:
+
+| File | Use |
+|---|---|
+| `<plugin>-<version>.zip` | The whole plugin. In Claude, **Customize > Plugins > Add > Upload plugin**. In Claude Code, `claude --plugin-dir <file>` or `claude --plugin-url <url>`, for one session. |
+| `<plugin>-<version>-skill-<skill>.zip` | One skill, for **Customize > Skills**. A skill that reads the plugin's shared files has none. |
+| `<plugin>-<version>.tar.gz` | The same files as the plugin zip, for tools that take a tarball. |
+| `osdlc-packs.tar.gz` | The whole build: the packs for Claude Code, Codex, Cursor and Pi. |
+
+```sh
+scripts/skillwright build --yes
+node scripts/pack-archives.mjs dist/osdlc archives
+```
 
 ## License
 

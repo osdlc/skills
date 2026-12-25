@@ -1,5 +1,5 @@
 ---
-description: "Check a library and its twin in another language for parity: API, shared suite, a differential probe and docs, then fix the gaps the user picks. Use for \"survey <family>\" or \"bring <family> to parity\"."
+description: "Check a library and its twin in another language for parity: API, shared suite, a differential probe and docs, then fix the gaps the user picks. Use for \"survey X\" or \"bring X to parity\"."
 argument-hint: "<family>"
 allowed-tools:
   - Read
