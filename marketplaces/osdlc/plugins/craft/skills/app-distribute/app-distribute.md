@@ -21,7 +21,7 @@ Usage:
   and writes nothing.
 
 Scope: the distribution of one app, from package metadata to a checked install on every
-channel. Not in scope: a library's API readiness (`lib-publish-ready`), setting up code
+channel. Not in scope: a library's API readiness (/[[lib-publish-ready]]), setting up code
 signing and notarization, and the owner's steps, which it lists but never takes.
 
 Inputs: the repository; the app's programs (and any short alias) and its platforms; the
@@ -60,7 +60,7 @@ flowchart TD
    follow [rust](references/rust.md).
 5. Give every published package its description, licence, repository, homepage, readme,
    keywords and categories, and mark every other package unpublished. For each library among
-   them, run `lib-publish-ready` on it.
+   them, run /[[lib-publish-ready]] on it.
 6. Add a CI check that packs every published package and builds it from the packed copy.
 7. Write the release workflow from
    [channels § Release workflow](references/channels.md#release-workflow): tag check, registry

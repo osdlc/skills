@@ -97,7 +97,7 @@ default layout is optional; step 1 offers one only where it suits.
 9. **Gates.** Run the repo's conformance check with regeneration (the suite must not change), then
    each side's build, test, typecheck, lint, format, docs and packaging checks, as each package's
    CONTRIBUTING lists them. Rerun the probe on both seeds; it must find no differences.
-10. **Commit and hand back.** One commit per fix step; open the PR with `pr-write`, carrying the
+10. **Commit and hand back.** One commit per fix step; open the PR with /[[pr-write]], carrying the
     report, the chosen scope and the probe result. Name the next family worth surveying.
 
 Reading goes to sub-agents (one side's API inventory, a docs sweep); the classing, the report and

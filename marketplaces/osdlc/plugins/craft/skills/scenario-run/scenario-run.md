@@ -18,7 +18,7 @@ Usage:
   time.
 
 Scope: one round of written scenarios, from setup to a draft PR of the records. Not in scope:
-writing scenarios (`scenario-author`), fixing them beyond small edits the round shows are
+writing scenarios (/[[scenario-author]]), fixing them beyond small edits the round shows are
 needed, and fixing the product.
 
 Inputs: the scenario ids, a build, and the project's scenario README. Output: one trial
@@ -80,7 +80,7 @@ flowchart TD
 8. **Land.** Commit the records with explicit paths, push, and open a draft PR whose body opens with
    a plain summary of every change and is signed as [[agent-work-signature]] says. Have an
    independent agent, given only the PR URL, review it with
-   `pr-review`, and answer every finding.
+   /[[pr-review]], and answer every finding.
 
 ## Workflow keys
 

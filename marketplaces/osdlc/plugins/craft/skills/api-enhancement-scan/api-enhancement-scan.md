@@ -108,4 +108,4 @@ is narrow enough for the distinction to matter.
 - Subagent dispatch keeps the main context small: each section agent returns
   only its structured summary, and the synthesis works over those summaries, not
   raw file dumps. Codebase-exploration discipline (search first, read narrowly,
-  confirm against source) follows the `explore-codebase` skill beside this one.
+  confirm against source) follows /[[explore-codebase]].

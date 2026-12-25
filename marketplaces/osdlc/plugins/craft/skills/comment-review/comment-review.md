@@ -34,7 +34,7 @@ Usage:
 ## The rules
 
 Every judgement applies the rules below. They live in [[comment-rubric]], a craft reference shared
-with the review rubric, so `code-review` applies the same rules to the comments in a diff; the judging agents and the workflow script read that file.
+with the review rubric, so /[[code-review]] applies the same rules to the comments in a diff; the judging agents and the workflow script read that file.
 
 ![[comment-rubric]]
 

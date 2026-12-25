@@ -86,7 +86,7 @@ review:
   `coverage` says so, and a language without flags is not clean.
 
 A PR's commits must be in the checkout (`gh pr checkout <n>`). The manifest is stateless. Review
-state and deltas live with `pr-review`.
+state and deltas live with /[[pr-review]].
 
 ## Accuracy
 

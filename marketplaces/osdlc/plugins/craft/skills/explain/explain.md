@@ -17,7 +17,7 @@ Usage:
 - /[[explain]] `sql <ddl, migrations dir or dump>` describes the database it defines.
 
 Scope: one subject to one document with no questions. Not in scope: proposing a change
-(`discuss`), running the thing explained, or serving the page
+(/[[discuss]]), running the thing explained, or serving the page
 (the `parley` skill of the parley plugin).
 
 Check, serve and answers follow [[parley-handoff]], which also says what to do if parley cannot run.
@@ -34,7 +34,7 @@ Output: `docs/parley/<id>.json`, checked and served, with no `questions`.
 - `summary` in one line and `detail` in two to four short paragraphs per node.
 - A `warning` for every silent-failure case the reader could miss.
 - No questions. Where the subject embeds a choice, say so in the node's detail; a decision is
-  `discuss`.
+  /[[discuss]].
 
 ## Steps
 

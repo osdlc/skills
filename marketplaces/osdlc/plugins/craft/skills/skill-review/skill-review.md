@@ -12,17 +12,17 @@ Usage:
 
 - /[[skill-review]] `<plugin>` reviews every skill in a plugin.
 - /[[skill-review]] `<path to a skill .md>` reviews one skill.
-- /[[skill-review]] `<plugin> --fix` also runs `skill-author` on each skill the report marks.
+- /[[skill-review]] `<plugin> --fix` also runs /[[skill-author]] on each skill the report marks.
 
 Scope: the text of skills, judged one by one and as a set. Not in scope: rewriting a skill
-(`skill-author` does that), harness packaging, or running the skills.
+(/[[skill-author]] does that), harness packaging, or running the skills.
 
 Inputs: a plugin or one skill path. Output: a report with one section per skill and one for the
 set, every finding carrying a line and one recommendation.
 
 ## What it looks for
 
-Per skill, the `skill-author` grading checks, plus:
+Per skill, the /[[skill-author]] grading checks, plus:
 
 - **Drift.** The description promises something the steps do not do, or the reverse.
 - **Dead references.** A file, command or skill the text names that no longer exists.
@@ -56,7 +56,7 @@ flowchart TD
    orphan, vocabulary and name findings.
 4. Write the report in the shape below, one recommendation per finding: tighten, map, merge,
    split, rename, retire or document. A skill with no finding is listed as clean.
-5. With `--fix`, run `skill-author` `<path>` for each skill marked tighten or map, then grade
+5. With `--fix`, run /[[skill-author]] `<path>` for each skill marked tighten or map, then grade
    it again and update its section. Merge, split, rename, retire and document are left for a
    human.
 
@@ -75,7 +75,7 @@ flowchart TD
 ## Grading
 
 - Every finding cites a line, and has exactly one recommendation.
-- Every check comes from `skill-author` or from the list above.
+- Every check comes from /[[skill-author]] or from the list above.
 - Every skill in scope appears in the report, clean ones included.
 - `--fix` changes only the skills the report marked.
 

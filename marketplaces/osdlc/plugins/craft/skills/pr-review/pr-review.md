@@ -38,7 +38,7 @@ Output:
   ([[pr-state]]).
 
 This skill never edits, commits or pushes, never merges, closes or approves a PR, and never resolves
-a thread. Answering review comments is `pr-respond`'s job.
+a thread. Answering review comments is /[[pr-respond]]'s job.
 
 The review itself is /[[code-review]]: it reads the change, holds the rubric and returns the
 findings. This skill adds the GitHub side: the claim, the delta since the last review, the posted
@@ -78,7 +78,7 @@ Every review this skill posts ends with a marker line:
 <!-- pr-review: head=<full sha> base=<full sha> mode=<ask|auto> -->
 ```
 
-Among our own reviews that carry the marker (`pr-respond` posts reviews without one; skip those), take the latest by `submittedAt`. Its values are `last` and
+Among our own reviews that carry the marker (/[[pr-respond]] posts reviews without one; skip those), take the latest by `submittedAt`. Its values are `last` and
 `last_base`. It may carry more `key=value` pairs; read only `head` and `base`.
 
 - No marker: claim, then a full review.
