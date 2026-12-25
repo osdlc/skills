@@ -139,11 +139,12 @@ jobs:
             name=$(basename "$pack")
             version=$(jq -er .version "$pack/.claude-plugin/plugin.json")
             if [ "$OPEN_PR" != true ]; then
-              if jq -e --arg p "$name" 'has($p)' marketplace/plugins.json > /dev/null; then
-                args+=(--archive "$name=archives/osdlc-packs.tar.gz")
-              else
+              if ! jq -e --arg p "$name" 'has($p)' marketplace/plugins.json > /dev/null; then
                 echo "::notice::osdlc/marketplace does not list $name yet; its first release adds it"
+                # The checksum is a stand-in: --archive uses the local file instead of a release.
+                args+=(--set "$name" "$GITHUB_REPOSITORY" "$name/v$version" "$(printf '0%.0s' {1..64})")
               fi
+              args+=(--archive "$name=archives/osdlc-packs.tar.gz")
               continue
             fi
             # A push sends only what it released. A manual run sends every plugin.
