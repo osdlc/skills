@@ -1,10 +1,14 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, setDefaultTimeout, test } from 'bun:test'
 import { spawnSync } from 'node:child_process'
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+
+// Building a page starts node about ten times. That takes over a second on an idle machine, and on a
+// busy CI runner a test that builds two pages passed bun's default limit of 5 seconds.
+setDefaultTimeout(60_000)
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const SKILLS = join(HERE, '..', '..')
