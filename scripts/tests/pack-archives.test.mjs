@@ -71,6 +71,10 @@ test('pack writes the plugin archives, a zip per self-contained skill, and check
   assert.match(tarred, /^craft\/\.claude-plugin\/plugin\.json$/m)
   assert.match(tarred, /^craft\/LICENSE$/m)
 
+  const whole = execFileSync('tar', ['-tzf', join(out, 'osdlc-packs.tar.gz')], { encoding: 'utf8' })
+  assert.match(whole, /^osdlc\/LICENSE$/m)
+  assert.match(whole, /^osdlc\/\.claude-plugin\/packs\/craft\/references\/shared\.md$/m)
+
   const zipped = execFileSync('unzip', ['-Z', join(out, 'craft-1.2.3-skill-alone.zip')], { encoding: 'utf8' })
   assert.match(zipped, /^-rwxr-xr-x.* alone\/scripts\/run\.mjs$/m, 'the script stays executable')
   const skill = execFileSync('unzip', ['-p', join(out, 'craft-1.2.3-skill-alone.zip'), 'alone/SKILL.md'], {

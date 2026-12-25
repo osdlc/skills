@@ -8,9 +8,6 @@ Pi, and published to [osdlc/marketplace](https://github.com/osdlc/marketplace).
 |---|---|
 | [`craft`](./marketplaces/osdlc/plugins/craft/craft.md) | Portable skills for the software development lifecycle. Each skill describes one process. Works without `sdlc`. |
 
-craft is moving here from sksizer/dev one skill at a time. Until the move is done, the craft that
-users install is still the one dev publishes.
-
 ## Layout
 
 ```text
@@ -62,23 +59,19 @@ To try a change in Claude Code, add the build as a marketplace:
 The [publish workflow](./.github/workflows/publish.yml) publishes a plugin in two places:
 
 - **A GitHub release here**, tagged `<plugin>/v<version>`, with the archives below.
-- **osdlc/marketplace**: it copies each built plugin into a checkout with
-  [`scripts/publish-marketplace.mjs`](./scripts/publish-marketplace.mjs), runs the marketplace's
-  own checks and opens a pull request there. Merging that pull request publishes. Other plugins
-  there, such as `sdlc`, are left as they are. The pull request lists any skill it would remove.
+- **osdlc/marketplace**, whose `plugins.json` lists the release it carries of each plugin. The
+  workflow opens a pull request there that names the new release and holds the packs that the
+  marketplace's own `scripts/assemble.mjs` builds from it. Merging that pull request publishes.
+  Other plugins there, such as `sdlc`, stay as they are. The pull request lists any skill it would
+  remove.
 
-On a pull request it is a dry run. On a push to main:
+On a pull request it is a dry run, with this build in place of a release. On a push to main:
 
-1. A plugin whose version has no release gets the GitHub release, and the marketplace pull request
-   if the repository variable `MARKETPLACE_PUBLISHING` is `on`.
+1. A plugin whose version has no release gets the GitHub release, then the marketplace pull
+   request if the repository variable `MARKETPLACE_PUBLISHING` is `on`.
 2. A plugin whose packs changed since its release gets a pull request here that raises its patch
    version, made with `skillwright bump`. Merging it leads to step 1. For a minor or major
    version, run `scripts/skillwright bump <plugin> --minor` in a pull request of your own.
-
-**Leave `MARKETPLACE_PUBLISHING` unset until craft's move is done.** The marketplace holds craft
-skills that are not here yet, and publishing would remove them for everyone who has craft
-installed. The marketplace's README also says that each sdlc release from sksizer/dev replaces that
-repository's contents, so dev must stop writing craft there first.
 
 A manual run takes `open_pr` for the marketplace pull request and `release` for the GitHub
 releases, whatever the variable is. Use `open_pr` once for a version that was released while the
@@ -94,7 +87,7 @@ release carries them as its assets. Claude's uploads take a zip, so use the zips
 | `<plugin>-<version>.zip` | The whole plugin. In Claude, **Customize > Plugins > Add > Upload plugin**. In Claude Code, `claude --plugin-dir <file>` or `claude --plugin-url <url>`, for one session. |
 | `<plugin>-<version>-skill-<skill>.zip` | One skill, for **Customize > Skills**. A skill that reads the plugin's shared files has none. |
 | `<plugin>-<version>.tar.gz` | The same files as the plugin zip, for tools that take a tarball. |
-| `osdlc-packs.tar.gz` | The whole build: the packs for Claude Code, Codex, Cursor and Pi. |
+| `osdlc-packs.tar.gz` | The whole build: the packs for Claude Code, Codex, Cursor and Pi. osdlc/marketplace is assembled from it. |
 
 ```sh
 scripts/skillwright build --yes
