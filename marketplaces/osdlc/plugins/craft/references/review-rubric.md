@@ -64,6 +64,6 @@ file and confirm the line before writing the finding down; a wrong finding
 costs more than a missed one. Say "no findings" for an empty category
 rather than padding.
 
-Comments are judged by the rules `comment-review` applies as verdicts:
+Comments are judged by the rules /[[comment-review]] applies as verdicts:
 
 ![[comment-rubric]]

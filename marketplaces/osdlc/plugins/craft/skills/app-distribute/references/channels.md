@@ -59,7 +59,7 @@ One workflow, triggered by a `v*` tag, with a manual run that is a dry run.
 - **npm and PyPI.** Trusted publishing with provenance. Check whether the registry allows it
   before the package exists (PyPI does, as a pending publisher); if not, the first publish uses
   a short-lived token, as for crates.io. A binary app is one launcher package plus a package per
-  platform; `lib-publish-ready` covers the metadata.
+  platform; /[[lib-publish-ready]] covers the metadata.
 - **Everything.** The packages share the app's version and go out together, in dependency
   order. A published version is permanent: it can only be yanked or deprecated.
 
