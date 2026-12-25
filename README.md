@@ -7,6 +7,7 @@ Pi, and published to [osdlc/marketplace](https://github.com/osdlc/marketplace).
 | Plugin | What it is |
 |---|---|
 | [`craft`](./marketplaces/osdlc/plugins/craft/craft.md) | Portable skills for the software development lifecycle. Each skill describes one process. Works without `sdlc`. |
+| [`marketing`](./marketplaces/osdlc/plugins/marketing/marketing.md) | Plan, draft and review the marketing for a product launch. Nothing goes public without the owner. |
 
 ## Layout
 
@@ -14,8 +15,8 @@ Pi, and published to [osdlc/marketplace](https://github.com/osdlc/marketplace).
 skillwright.md                        shared defaults for every note
 marketplaces/osdlc/
 ├── osdlc.md                          the marketplace: plugin ids are <plugin>@osdlc
-└── plugins/craft/
-    ├── craft.md                      the plugin: version and description
+└── plugins/<plugin>/
+    ├── <plugin>.md                   the plugin: version and description
     └── skills/<skill>/<skill>.md     one skill
 ```
 
