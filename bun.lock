@@ -7,7 +7,7 @@
       "devDependencies": {
         "@osdlc/cli-tool": "^0.27.0",
         "@osdlc/code-stats": "^0.4.0",
-        "@osdlc/parley": "^0.6.0",
+        "@osdlc/parley": "^0.9.0",
         "@osdlc/review-state": "^0.2.0",
       },
     },
@@ -31,7 +31,7 @@
 
     "@osdlc/intersect": ["@osdlc/intersect@0.3.1", "", { "dependencies": { "tinyglobby": "^0.2.17" } }, "sha512-K4hASUIhYToNRKBAh/74k9OBw5Q4O6hKPO032WU0LGAH244uKnBWieZIqPqWYjZ9u7X6MUf1mti8uxcIs2a8Zw=="],
 
-    "@osdlc/parley": ["@osdlc/parley@0.6.0", "", { "peerDependencies": { "@types/node": ">=22" }, "optionalPeers": ["@types/node"], "bin": { "parley": "dist/parley.js" } }, "sha512-goMfr6Vt8wUJpvxWP2+hC0DEwFACDaLIkJQwQHr7LbyvsVif9CSe2TWsslaJ3Kz6Vgs8aW39ivrINvNtv1i7OQ=="],
+    "@osdlc/parley": ["@osdlc/parley@0.9.0", "", { "peerDependencies": { "@types/node": ">=22" }, "optionalPeers": ["@types/node"], "bin": { "parley": "dist/parley.js" } }, "sha512-9bCo0xsEVWfWuOW+7Vm8MWNO7ZNRdjBFtJFTRmSUi/MVTwU35X9YV11Air07E39jgvTcGHCDFEZ8iJaisV2iNQ=="],
 
     "@osdlc/path-guard": ["@osdlc/path-guard@0.3.3", "", {}, "sha512-ai8f9NQ6/6V79NURTOKtVyRyRWorpsK4Vj8KT1w6NWOqwUVEGapZsjFC5pfBFsvsm3ldqNOv3HDfx7paTZhCOQ=="],
 
