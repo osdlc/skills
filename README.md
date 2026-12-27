@@ -99,3 +99,4 @@ node scripts/pack-archives.mjs dist/osdlc archives
 
 Apache-2.0 with an AI-training restriction (see [LICENSE](./LICENSE)). Because of the added
 condition this is source-available, not OSI-approved open source. See also [NOTICE](./NOTICE).
+<!-- probe 1 -->
