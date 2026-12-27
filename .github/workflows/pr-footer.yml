@@ -18,4 +18,4 @@ jobs:
   pr-footer:
     permissions:
       pull-requests: write # the description
-    uses: osdlc/osdlc/.github/workflows/pr-footer.yml@claude/project-thread-qkju9z
+    uses: osdlc/osdlc/.github/workflows/pr-footer.yml@main
