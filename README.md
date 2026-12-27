@@ -32,7 +32,7 @@ bun install                            # build and test dependencies
 bun run bundle                         # the skills' bundled scripts, from npm
 scripts/skillwright build --yes        # writes dist/osdlc/
 node --test 'scripts/tests/*.test.mjs' # this repository's scripts
-bun test --pass-with-no-tests marketplaces
+bun test --parallel --pass-with-no-tests marketplaces
 ```
 
 A script that a skill ships from one of our npm packages, such as pr-stats' `code-stats.mjs`, is
@@ -65,7 +65,8 @@ The [publish workflow](./.github/workflows/publish.yml) publishes a plugin in tw
   Other plugins there, such as `sdlc`, stay as they are. The pull request lists any skill it would
   remove.
 
-On a pull request it is a dry run, with this build in place of a release. On a push to main:
+It also runs the tests, and releases nothing unless they pass. On a pull request the rest is a dry
+run, with this build in place of a release. On a push to main:
 
 1. A plugin whose version has no release gets the GitHub release, then the marketplace pull
    request if the repository variable `MARKETPLACE_PUBLISHING` is `on`.
