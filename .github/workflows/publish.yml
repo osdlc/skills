@@ -1,4 +1,9 @@
-# Publishes the plugins built from this vault to osdlc/marketplace.
+# Checks every change to this vault, and publishes the plugins built from it to
+# osdlc/marketplace.
+#
+# The build job does all the checking, so a pull request takes one runner: the
+# scripts' tests run in the background while the packs are built. More jobs
+# would not be faster, because each one waits for a runner of its own.
 #
 # It bundles the skills' scripts from npm (scripts/bundle-scripts.ts), builds the
 # packs with the pinned skillwright, and packs them into archives
@@ -7,6 +12,7 @@
 # osdlc/marketplace lists which release of each plugin it carries. This checks
 # it out, points its list at the release here, and runs its own assemble.mjs and
 # validate.mjs, which fetch the release and check it beside the other plugins.
+# Nothing is released unless the tests pass.
 #
 # - On a pull request it is a dry run: it prints what would change and pushes
 #   nothing. The marketplace is assembled from this build's archive, not from a
@@ -58,11 +64,14 @@ permissions:
 
 concurrency:
   group: publish-${{ github.ref }}
-  cancel-in-progress: false
+  # A new push to a pull request replaces its run. A run on main may be making a release.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      DRY_RUN: ${{ github.event_name != 'push' && !inputs.open_pr }}
     outputs:
       unreleased: ${{ steps.plan.outputs.unreleased }}
       changed: ${{ steps.plan.outputs.changed }}
@@ -76,6 +85,14 @@ jobs:
         run: |
           bun install --frozen-lockfile
           bun run bundle
+      - name: Repository scripts
+        id: repository-tests
+        run: node --test 'scripts/tests/*.test.mjs'
+        background: true
+      - name: Skill scripts
+        id: skill-tests
+        run: bun test --parallel --pass-with-no-tests marketplaces
+        background: true
       - name: Build the packs
         run: scripts/skillwright build --yes
 
@@ -91,15 +108,53 @@ jobs:
           name: archives
           path: archives/
 
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: env.DRY_RUN == 'true'
+        with:
+          repository: osdlc/marketplace
+          path: marketplace
+      - name: Assemble the marketplace from this build
+        if: env.DRY_RUN == 'true'
+        run: |
+          set -euo pipefail
+          args=()
+          for pack in dist/osdlc/.claude-plugin/packs/*/; do
+            name=$(basename "$pack")
+            version=$(jq -er .version "$pack/.claude-plugin/plugin.json")
+            if ! jq -e --arg p "$name" 'has($p)' marketplace/plugins.json > /dev/null; then
+              echo "::notice::osdlc/marketplace does not list $name yet; its first release adds it"
+              # The checksum is a stand-in: --archive uses the local file instead of a release.
+              args+=(--set "$name" "$GITHUB_REPOSITORY" "$name/v$version" "$(printf '0%.0s' {1..64})")
+            fi
+            args+=(--archive "$name=archives/osdlc-packs.tar.gz")
+          done
+          node marketplace/scripts/assemble.mjs "${args[@]}"
+      - name: Validate the marketplace
+        if: env.DRY_RUN == 'true'
+        working-directory: marketplace
+        run: node .github/scripts/validate.mjs
+      - name: What would change
+        if: env.DRY_RUN == 'true'
+        working-directory: marketplace
+        run: |
+          git add -A
+          git status --short | awk '{print $1}' | sort | uniq -c
+          git diff --cached --stat | tail -1
+          echo "Skills this would remove from the marketplace:"
+          git diff --cached --no-renames --diff-filter=D --name-only -- '.claude-plugin/packs/*/skills/*/SKILL.md'
+
+      - name: Wait for the tests
+        wait: [repository-tests, skill-tests]
+
   marketplace:
-    # After the release, which the marketplace downloads. The release job is skipped on a dry run.
+    # After the release, which the marketplace downloads. A manual `open_pr` alone makes none.
     needs: [build, release]
     if: >-
       !cancelled() && needs.build.result == 'success'
       && (needs.release.result == 'success' || needs.release.result == 'skipped')
+      && (inputs.open_pr || (github.event_name == 'push'
+      && vars.MARKETPLACE_PUBLISHING == 'on' && needs.build.outputs.unreleased != ''))
     runs-on: ubuntu-latest
-    env:
-      OPEN_PR: ${{ inputs.open_pr || (github.event_name == 'push' && vars.MARKETPLACE_PUBLISHING == 'on' && needs.build.outputs.unreleased != '') }}
     steps:
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
@@ -110,7 +165,6 @@ jobs:
           path: archives
       - name: Token for osdlc/marketplace
         id: app-token
-        if: env.OPEN_PR == 'true'
         uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
         with:
           client-id: Iv23liYTGAl78fzN8YWm
@@ -123,7 +177,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: osdlc/marketplace
-          token: ${{ steps.app-token.outputs.token || github.token }}
+          token: ${{ steps.app-token.outputs.token }}
           path: marketplace
 
       - name: Assemble the marketplace
@@ -138,15 +192,6 @@ jobs:
           for pack in build/osdlc/.claude-plugin/packs/*/; do
             name=$(basename "$pack")
             version=$(jq -er .version "$pack/.claude-plugin/plugin.json")
-            if [ "$OPEN_PR" != true ]; then
-              if ! jq -e --arg p "$name" 'has($p)' marketplace/plugins.json > /dev/null; then
-                echo "::notice::osdlc/marketplace does not list $name yet; its first release adds it"
-                # The checksum is a stand-in: --archive uses the local file instead of a release.
-                args+=(--set "$name" "$GITHUB_REPOSITORY" "$name/v$version" "$(printf '0%.0s' {1..64})")
-              fi
-              args+=(--archive "$name=archives/osdlc-packs.tar.gz")
-              continue
-            fi
             # A push sends only what it released. A manual run sends every plugin.
             if [ -n "$RELEASED" ] && [[ " $RELEASED " != *" $name "* ]]; then continue; fi
             tag="$name/v$version"
@@ -173,7 +218,6 @@ jobs:
           git diff --cached --no-renames --diff-filter=D --name-only -- '.claude-plugin/packs/*/skills/*/SKILL.md'
 
       - name: Open the release pull request
-        if: env.OPEN_PR == 'true'
         working-directory: marketplace
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
