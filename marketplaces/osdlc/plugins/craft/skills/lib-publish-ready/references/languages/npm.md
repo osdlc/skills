@@ -56,8 +56,9 @@ npm. Commands and npm facts only; the rows and methods are explained in the file
   grep below, and report a package that declares the dependency but never imports it.
 - Items used: `git grep -hE "(from|require\()[[:space:]]*['\"]<name>(/[^'\"]*)?['\"]" <ref>`, then
   read each import list.
-- Co-change: for each commit in the first Stable list, `git show --stat --format= <sha>`, and
-  count the commits that also changed a consumer.
+- Co-change: for each commit in the first Stable list, `git show --name-only --format= <sha>`,
+  and count the commits that also changed a consumer. `--stat` shortens long paths, so a search for
+  a consumer's path misses some.
 
 ## Rows
 
@@ -73,7 +74,7 @@ npm. Commands and npm facts only; the rows and methods are explained in the file
 | Q11 Runtimes | `engines.node` is set to the oldest supported line. The tests pass on that line and the newest. Check the workflow for a CI job on the oldest line. Run the tests locally on that line with `npx -y node@<line> …` or `mise exec node@<line> -- …` in the scratch copy; list Node under "Tools not installed" only if both fail. Another runtime is listed as also supported, with caveats, only if tests run on it. |
 | Q12 Platforms | If no platforms are stated, grade owner and propose the list. `os` in `package.json` when the package refuses some platforms. Platform branches (`process.platform`) are documented or guarded. |
 | Q14 Package metadata | `description`, `license`, `repository`, `homepage`, `bugs`, `keywords`. Each URL returns 200 to an unauthenticated `curl -s -m 20 -o /dev/null -w '%{http_code}' -L <url>`; a logged-in client can see a private repo the public cannot. |
-| Q15 Independence | Grep the tarball's files for the source repo's names, ids and paths. |
+| Q15 Independence | Unpack the tarball and grep its files, not the source tree, for each pattern in the [mechanical check](../changelog.md#mechanical-check), with the file and line of each hit. The manifest's `repository`, `homepage` and `bugs` name a public repo, and so does every repo link in the README and CHANGELOG (`gh api repos/<owner>/<repo> --jq .visibility`). Author names in the licence files and `author` are allowed. |
 | Q16 Licence | The `license` field holds the SPDX expression; `SEE LICENSE IN <file>` marks a custom licence. Check the licence files named by the expression are in the `npm pack` file list (for `MIT OR Apache-2.0`: `LICENSE-MIT` and `LICENSE-APACHE`, or one `LICENSE` holding both texts). Grep for copied code (copyright headers, "adapted from"). |
 | Q17 Security | `npm audit --omit=dev` in the clean consumer from Q13; its install creates the lockfile the audit needs. Review shell-outs, temp files and file permissions. |
 | Q18 Versioning | Semver with 0.x rules. From the second release on, compare the published `.d.ts` with the new one (an API report tool, if installed). |

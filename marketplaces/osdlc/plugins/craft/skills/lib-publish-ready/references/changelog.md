@@ -112,10 +112,11 @@ This is how bar row Q19 is graded, on the file as it is.
 
 ## Mechanical check
 
-After the draft is written, grep it for each pattern below, with word boundaries
-(`grep -nwE`). Fix every hit, or record it as allowed with its reason. Record the patterns, the
-fixed count and the allowed hits in the report. This is the same check as quality bar row Q15
-Independence, run on the draft.
+After the draft is written, grep it for each pattern below. Use word boundaries (`grep -nwE`)
+for names and ids only: they hide a path such as `/home/u/x`, so use plain `grep -nE` for paths,
+handles, email addresses and links. Fix every hit, or record it as allowed with its reason.
+Record the patterns, the fixed count and the allowed hits in the report. This is the same check
+as quality bar row Q15 Independence, run on the draft.
 
 - The source repo's name, its `owner/repo` form, and the names of its apps and tools.
 - The internal id patterns the source repo uses for tickets, tasks and decisions.

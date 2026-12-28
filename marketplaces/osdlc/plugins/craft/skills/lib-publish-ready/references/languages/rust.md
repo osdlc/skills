@@ -94,8 +94,9 @@ Notes:
 - Items used: `git grep -ohE '<crate_ident>::[A-Za-z_]+' | sort | uniq -c | sort -rn`, where
   `<crate_ident>` is the name with `_` for `-`. This undercounts items imported with
   `use <crate_ident>::{...}` lists or renamed with `as`; read those imports too.
-- Co-change: for each commit in the first Stable list, `git show --stat --format= <sha>`, and
-  count the commits that also changed a consumer.
+- Co-change: for each commit in the first Stable list, `git show --name-only --format= <sha>`,
+  and count the commits that also changed a consumer. `--stat` shortens long paths, so a search for
+  a consumer's path misses some.
 
 ## Name, prior art and metadata
 
@@ -297,8 +298,10 @@ Notes:
 
 ### Q15 Independence
 
-- Grep the packaged crate for the source repo's names: the repo name, app and crate names,
-  internal id patterns, paths, tool names.
+- Grep the packaged crate's files, not the source tree, for each pattern in the
+  [mechanical check](../changelog.md#mechanical-check), with the file and line of each hit. Author
+  names in the licence files and `authors` are allowed.
+- The manifest's `repository`, `homepage` and `documentation` name a public repo.
 - Check temp-file prefixes, error text and log text too, since users see them.
 - Check links in the CHANGELOG and README: a link into a private repo fails for users
   (`gh api repos/<owner>/<repo> --jq .visibility`).
