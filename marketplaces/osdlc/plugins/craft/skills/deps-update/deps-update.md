@@ -100,10 +100,11 @@ For each chosen batch, in the plan's order:
    attempts, or when the fix is a redesign, drop the batch, record what blocks it, and go on to the
    next one.
 10. **Open and review.** Commit, push, write the description with /[[pr-write]] and the contents
-    [[batches#Pull request]] lists, and open a draft. Run /[[pr-review]] `--mode auto` and settle its
-    findings with /[[pr-respond]] `--fix auto`, for at most three passes. *Done when* the last pass
-    found nothing new and the pull request is marked ready, or its open findings are with the user.
-    Without a code host, keep the branch and the description, and review the diff yourself.
+    [[batches#Pull request]] lists, and open a draft. The base of a stacked batch is the branch below
+    it, for the description and for the pull request. Run /[[pr-review]] `<pr> --mode auto` and settle
+    its findings with /[[pr-respond]] `<pr> --fix auto`, for at most three passes. *Done when* the
+    last pass found nothing new and the pull request is marked ready, or its open findings are with
+    the user. Without a code host, keep the branch and the description, and review the diff yourself.
 11. **Hand back.** Print one table: batch, versions, pull request, state. Then give the order to
     merge in, what was not tested, the advisories that remain and which package holds each, and the
     next batch worth doing.

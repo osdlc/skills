@@ -20,7 +20,7 @@ One batch is one pull request that a reviewer can judge as a whole and that can 
   changes: it can break every check at once.
 - Batches that change the same lockfile conflict. Stack them in the order above, so that each counts
   its audit from the one before, or branch each from the default branch and give the order to merge
-  them in. Say which.
+  them in. Say which. When a batch in a stack is dropped, the next one stacks on the last that passed.
 - Batches 1 and 3 of one lockfile can be one batch when together they hold three packages or fewer.
 
 ## What waits

@@ -82,7 +82,11 @@ where the tool has one, and otherwise check every version that the lockfile's di
 | pnpm | `minimumReleaseAge`, in minutes, in `pnpm-workspace.yaml` |
 | Yarn, later versions | `npmMinimalAgeGate` in `.yarnrc.yml` |
 | Bun | `--minimum-release-age=<seconds>` |
-| uv | `--exclude-newer <date>` |
+
+The pnpm and Yarn limits are settings in files: take them out before you commit, unless the repository
+already had them. uv's `--exclude-newer` is written into the lockfile and can move every package back,
+so use it only where the repository already sets it. Otherwise hold a package at an older version with
+`uv lock --upgrade-package '<package>==<version>'`.
 
 ## Traps
 
