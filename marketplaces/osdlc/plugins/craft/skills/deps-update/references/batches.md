@@ -18,8 +18,10 @@ One batch is one pull request that a reviewer can judge as a whole and that can 
   plugins.
 - A tool that builds, tests or releases the project is a batch of its own when its major version
   changes: it can break every check at once.
-- Batches that change the same lockfile conflict. Give the order to merge them in, or stack them.
-- Two or three packages do not need the table: put everything but the major versions in one batch.
+- Batches that change the same lockfile conflict. Stack them in the order above, so that each counts
+  its audit from the one before, or branch each from the default branch and give the order to merge
+  them in. Say which.
+- Batches 1 and 3 of one lockfile can be one batch when together they hold three packages or fewer.
 
 ## What waits
 
@@ -27,8 +29,8 @@ List each of these with its reason, and leave it out of the batches.
 
 - An open pull request or an update bot's schedule already covers it. For an advisory that cannot
   wait for the bot, propose it and say so.
-- It is pinned for a reason that still holds.
-- It is the project owner's own package, with work in progress around it.
+- It is pinned, and the reason still holds. Test the reason when that is cheap; otherwise ask.
+- The repository's owner publishes it too, and its next release or a move to it is in progress.
 - It is too new.
 - Another package holds it back. Name that package.
 - The new version needs a newer runtime or platform than the project supports.

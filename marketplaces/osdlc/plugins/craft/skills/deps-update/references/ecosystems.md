@@ -8,6 +8,7 @@ the tool's own `--help`.
 - **Find the files:** every manifest and lockfile, and the pinned tool.
 - **Look:** the outdated and audit commands, which change nothing.
 - **Move:** how to update, and how to prove the lockfile is right.
+- **Age:** how to keep out versions that are too new.
 - **Traps:** what has gone wrong before.
 
 ## Find the files
@@ -23,14 +24,17 @@ Images in a `Dockerfile`, and actions in `.github/workflows/`, are dependencies 
 
 ## Look
 
+Some of these need the packages installed, and leave out the version in use when they are not. Install
+from the lockfile in a throwaway worktree first, and run them there.
+
 | Ecosystem | Outdated | Advisories |
 |---|---|---|
 | npm | `npm outdated --json` | `npm audit --json` |
 | pnpm | `pnpm outdated -r --format json` | `pnpm audit --json` |
-| Yarn | v1: `yarn outdated`. Later: `yarn upgrade-interactive`, or compare with the registry | v1: `yarn audit`. Later: `yarn npm audit --all --recursive` |
+| Yarn | v1: `yarn outdated`. Later: compare the lockfile with `yarn npm info <package> --fields version` | v1: `yarn audit`. Later: `yarn npm audit --all --recursive` |
 | Bun | `bun outdated`, in each workspace package with `--filter '*'` | `bun audit` |
 | Cargo | `cargo update --dry-run --verbose` | `cargo audit` |
-| uv | `uv tree --outdated` | `uv audit`, or `uvx pip-audit` on an exported requirements file |
+| uv | `uv tree --outdated --frozen` | `uv audit --frozen`, or `uvx pip-audit` on an exported requirements file |
 | Go | `go list -m -u all` | `govulncheck ./...` |
 | GitHub Actions | `gh api repos/<owner>/<repo>/releases/latest --jq .tag_name` for each action | the action repository's security advisories |
 
@@ -43,14 +47,17 @@ audited; do not report zero.
 
 | Ecosystem | Inside the declared range | Past the range | Prove it |
 |---|---|---|---|
-| npm | `npm update <package>`, `npm audit fix` | `npm install <package>@<version>` | `npm ci` |
+| npm | `npm update <package>` | `npm install <package>@<version>`, with `--save-exact` for an exact entry | `npm ci` |
 | pnpm | `pnpm update -r <package>` | `pnpm update -r <package>@<version>` | `pnpm install --frozen-lockfile` |
 | Yarn | v1: `yarn upgrade <package>`. Later: `yarn up -R <package>` | v1: `yarn upgrade <package>@<version>`. Later: `yarn up <package>@<version>` | v1: `yarn install --frozen-lockfile`. Later: `yarn install --immutable` |
-| Bun | `bun update <package>`, `bun audit fix` | `bun add <package>@<version>` | `bun install --frozen-lockfile` |
+| Bun | `bun update <package>` | `bun add <package>@<version>` | `bun install --frozen-lockfile` |
 | Cargo | `cargo update -p <crate> --precise <version>` | edit `Cargo.toml`, then `cargo check` | `cargo check --locked` |
-| uv | `uv lock --upgrade-package <package>` | `uv add '<package>>=<version>'` | `uv sync --locked` |
-| Go | `go get <module>@<version>`, then `go mod tidy` | a new major version is a new import path | `go mod verify`, `go build ./...` |
+| uv | `uv lock --upgrade-package <package>` | `uv add '<package>>=<version>'`, with `--group` or `--optional` when it is declared there | `uv sync --locked` |
+| Go | `go get <module>@<version>`, then `go mod tidy` | a new major version is a new import path | `go mod tidy -diff`, `go build ./...` |
 | GitHub Actions | edit the version. For one pinned to a commit, write the new tag's commit and keep the tag in the comment | the same | the workflow runs |
+
+`npm audit fix` and `bun audit fix` move every package with an advisory, so they fit only a batch that
+holds all of them.
 
 **A package that only another package needs.** First try the command above. When it moves nothing, or
 moves other packages too, use an override for one install:
@@ -62,6 +69,20 @@ moves other packages too, use an override for one install:
 When the lockfile goes back, a range excludes the fix. Then the package that holds the old version
 has to move first. Leave a permanent override only if the user agrees, with a comment that says when
 to remove it.
+
+## Age
+
+`npm view <package> time --json` lists when each version came out; other registries show it on the
+package's page. An update also brings in new versions of packages that nobody named, so set a limit
+where the tool has one, and otherwise check every version that the lockfile's diff adds.
+
+| Tool | Limit |
+|---|---|
+| npm | `--before=<date>` |
+| pnpm | `minimumReleaseAge`, in minutes, in `pnpm-workspace.yaml` |
+| Yarn, later versions | `npmMinimalAgeGate` in `.yarnrc.yml` |
+| Bun | `--minimum-release-age=<seconds>` |
+| uv | `--exclude-newer <date>` |
 
 ## Traps
 
