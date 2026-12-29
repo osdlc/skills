@@ -31,7 +31,7 @@ List each of these with its reason, and leave it out of the batches.
   wait for the bot, propose it and say so.
 - It is pinned, and the reason still holds. Test the reason when that is cheap; otherwise ask.
 - The repository's owner publishes it too, and its next release or a move to it is in progress.
-- It is too new.
+- It is too new. Say when it will be old enough.
 - Another package holds it back. Name that package.
 - The new version needs a newer runtime or platform than the project supports.
 
@@ -40,7 +40,9 @@ List each of these with its reason, and leave it out of the batches.
 ```markdown
 # Dependency updates for <repository>, <date>
 
-Read at <commit>. Lockfiles: <path (packages behind, advisories by severity)>, …
+Read at <commit>. Minimum age: <n> days, from
+<option, file or default>; security fixes: <n> days, from <option, file or default>.
+Lockfiles: <path (packages behind, advisories by severity)>, …
 Not read: <path or ecosystem, and why; or none>.
 
 ## Batches
@@ -64,4 +66,5 @@ The description says:
 - the audit counts before and after;
 - which checks ran, and which failures were there before;
 - what was not tested, such as another operating system, a desktop app or a deployment;
-- any version taken before the minimum age, any other package that moved, and why.
+- any version that skipped the wait, with its release date and its advisory;
+- any other package that moved, and why.
