@@ -8,6 +8,7 @@
 - **Update, past the range:** `uv add '<package>>=<version>'`, with `--group <name>` or
   `--optional <name>` when it is declared there. Without it, uv adds a second entry.
 - **Lock check:** `uv sync --locked`.
-- **Age setting:** `exclude-newer` under `[tool.uv]` in `pyproject.toml`, or in `uv.toml`. Exceptions:
-  `exclude-newer-package`. Do not use `--exclude-newer` for one run: it is written into the lockfile and
+- **Age setting:** `exclude-newer` under `[tool.uv]` in `pyproject.toml`, or in `uv.toml`, as `"7 days"` or a
+  date. Exceptions: `exclude-newer-package = { <package> = "0 days" }`. Do not use `--exclude-newer` for one run: it is written into the lockfile and
   can move every package back. Check the dates in the diff instead.
+- **Traps:** none known.

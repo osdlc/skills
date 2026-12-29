@@ -7,3 +7,4 @@
 - **Update, past the range:** a new major version is a new import path, so every import changes.
 - **Lock check:** `go mod tidy -diff`, then `go build ./...`.
 - **Age setting:** none. Check the date of every version that the diff of `go.mod` adds.
+- **Traps:** none known.

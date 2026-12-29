@@ -29,7 +29,8 @@ Options:
 - `--security`: only updates that fix a known advisory.
 - `--min-age <days>`: how long a version must have been out before it is taken. Default: the
   repository's own setting, else 7.
-- `--min-age-security <days>`: the same for a version that fixes an advisory. Default: 0.
+- `--min-age-security <days>`: the same for a version that fixes an advisory. Default: what the
+  project's guide says, else 0.
   [[minimum-age]] has the full order in which these and the repository's settings win.
 - `--plan <path>`: the plan that `--do` reads, written by an earlier `--out`. Default: the plan from
   this session. With neither, run steps 1–5 first and confirm the batches with the user.

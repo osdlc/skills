@@ -40,9 +40,12 @@ List each of these with its reason, and leave it out of the batches.
 ```markdown
 # Dependency updates for <repository>, <date>
 
-Read at <commit>. Minimum age: <n> days, from
-<option, file or default>; security fixes: <n> days, from <option, file or default>.
-Lockfiles: <path (packages behind, advisories by severity)>, …
+Read at <commit>.
+
+| Lockfile | Behind | Advisories | Minimum age, and from where | For security fixes |
+|---|---|---|---|---|
+| <path> | <n> | <n by severity> | <n days, option, file or default> | <n days, same> |
+
 Not read: <path or ecosystem, and why; or none>.
 
 ## Batches

@@ -8,7 +8,7 @@
 - **Update, past the range:** `npm install <package>@<version>`, with `--save-exact` for an exact entry
   and `--save-dev` for a development one.
 - **Lock check:** `npm ci`.
-- **Age setting:** `min-release-age` in `.npmrc`, in days, from npm 11. Exceptions:
-  `min-release-age-exclude`. For one run: `--before=<date>`, in every version.
+- **Age setting:** `min-release-age` in `.npmrc`, in days, from npm 11.10; an older npm ignores it.
+  Exceptions: `min-release-age-exclude`, from 11.17, by package name only. For one run: `--before=<date>`, in every version.
 - **Traps:** a script in `package.json` can have the same name as a package. Match a version edit on
   the dependency's block, not on the name alone.

@@ -8,5 +8,5 @@
 - **Update, past the range:** `bun add <package>@<version>`.
 - **Lock check:** `bun install --frozen-lockfile`.
 - **Age setting:** `minimumReleaseAge` under `[install]` in `bunfig.toml`, in seconds. Exceptions:
-  `minimumReleaseAgeExcludes`. For one run: `--minimum-release-age=<seconds>`.
+  `minimumReleaseAgeExcludes`, as `<package>@<version>`. For one run: `--minimum-release-age=<seconds>`.
 - **Traps:** a script in `package.json` can have the same name as a package.

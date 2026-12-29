@@ -23,8 +23,10 @@ without a file. If one of the answers cannot be found, list it under `Not read`.
 - `git ls-files` lists the manifests and lockfiles without the installed copies. Leave out test
   fixtures: a lockfile that a test reads is data. One below another project's root is often a separate
   project that the root's commands do not cover.
-- The pinned version of the tool is in its own file, in `mise.toml` or `.tool-versions`, or in what CI
-  installs.
+- The pinned version of the tool is in `packageManager` in `package.json`, `rust-toolchain.toml`,
+  `go.mod`, `mise.toml` or `.tool-versions`, or in what CI installs.
+- Images in a `Dockerfile` or a compose file are dependencies too. No file covers them yet: treat
+  them as a manager with no file, as above.
 - Some commands leave out the version in use when nothing is installed. Install from the lockfile in a
   throwaway worktree first, and run them there.
 - Many exit with an error when they find something. Read the output, not the exit code.
@@ -67,6 +69,6 @@ Nothing else in the skill changes.
 | Update, past the range | How to move it further, and keep the way it is declared |
 | Lock check | How to prove that the manifest and the lockfile agree |
 | Age setting | The name, unit and file of its own limit, its exceptions, and its option for one run |
-| Traps | What has gone wrong with it, if anything |
+| Traps | What has gone wrong with it, or "none known" |
 
 Run each command once on a real project before you add it, or mark it "not run".
