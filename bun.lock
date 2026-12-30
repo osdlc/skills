@@ -5,9 +5,9 @@
     "": {
       "name": "osdlc-skills",
       "devDependencies": {
-        "@osdlc/cli-tool": "^0.27.0",
-        "@osdlc/code-stats": "^0.4.0",
-        "@osdlc/parley": "^0.9.0",
+        "@osdlc/cli-tool": "^0.29.0",
+        "@osdlc/code-stats": "^0.5.0",
+        "@osdlc/parley": "^0.10.0",
         "@osdlc/review-state": "^0.2.0",
       },
     },
@@ -15,9 +15,9 @@
   "packages": {
     "@osdlc/agent-call": ["@osdlc/agent-call@0.19.0", "", { "dependencies": { "@osdlc/command-seam": "^0.16.0", "yaml": "^2.9.0" }, "bin": { "agent-call": "dist/cli/bin.js" } }, "sha512-Aa2kBKwOXBmDazsh2EHdZ0T0ArjNa30XuaGL2IkyxQWk2e91PoOAb1jLTi7Gr1zQz3nFoB0BHLx3ddwU/Pj77Q=="],
 
-    "@osdlc/cli-tool": ["@osdlc/cli-tool@0.27.0", "", { "dependencies": { "@osdlc/command-seam": "^0.16.3", "@osdlc/config-layers": "^0.13.3", "@osdlc/etag-write": "^0.3.2", "@osdlc/result": "^0.1.1", "@osdlc/tiered-dirs": "^0.5.1", "@osdlc/ux": "^0.2.0", "commander": "^12.1.0" }, "peerDependencies": { "@modelcontextprotocol/sdk": "^1.32.0", "zod": "^4" }, "optionalPeers": ["@modelcontextprotocol/sdk"], "bin": { "cli-tool-stamp-version": "bin/cli-tool-stamp-version.js" } }, "sha512-3HYD2lvkzPZTNyTPZXtFYA3vKKvo20eXLtIfbRFeMxoCFpMx1CWKnOXeI4AXM3MvAJnr51VZ4Gl8wLb37Xs7pA=="],
+    "@osdlc/cli-tool": ["@osdlc/cli-tool@0.29.0", "", { "dependencies": { "@osdlc/command-seam": "^0.16.3", "@osdlc/config-layers": "^0.13.3", "@osdlc/etag-write": "^0.3.2", "@osdlc/result": "^0.1.1", "@osdlc/tiered-dirs": "^0.5.1", "@osdlc/ux": "^0.2.0", "commander": "^12.1.0" }, "peerDependencies": { "@modelcontextprotocol/sdk": "^1.32.0", "zod": "^4" }, "optionalPeers": ["@modelcontextprotocol/sdk"], "bin": { "cli-tool-stamp-version": "bin/cli-tool-stamp-version.js" } }, "sha512-J3b7dTJTKxfQwJA79F6BN15WqhIWRjSlre/7PrODpRQ41ZAjHZxjsVP5PW+Hr4BkUvfBB9n/D3eFMmVfgmImEA=="],
 
-    "@osdlc/code-stats": ["@osdlc/code-stats@0.4.0", "", { "dependencies": { "@osdlc/cli-tool": "^0.27.0", "@osdlc/command-seam": "^0.16.3", "@osdlc/gfm-table": "^0.5.3", "@osdlc/path-guard": "^0.3.3", "@osdlc/system-model": "^0.12.2", "@osdlc/typed-gh": "^0.22.2", "@osdlc/typed-git": "^0.25.3", "ignore": "7.0.6", "picomatch": "4.0.7", "zod": "^4.6.6" }, "peerDependencies": { "tree-sitter-bash": ">=0.25.1", "tree-sitter-c": ">=0.24.1", "tree-sitter-c-sharp": ">=0.23.5", "tree-sitter-cpp": ">=0.23.4", "tree-sitter-go": ">=0.25.0", "tree-sitter-java": ">=0.23.5", "tree-sitter-javascript": ">=0.25.0", "tree-sitter-php": ">=0.24.2", "tree-sitter-python": ">=0.25.0", "tree-sitter-ruby": ">=0.23.1", "tree-sitter-rust": ">=0.24.0", "tree-sitter-scala": ">=0.24.0", "tree-sitter-typescript": ">=0.23.2", "typescript": ">=5", "web-tree-sitter": ">=0.25" }, "optionalPeers": ["tree-sitter-bash", "tree-sitter-c", "tree-sitter-c-sharp", "tree-sitter-cpp", "tree-sitter-go", "tree-sitter-java", "tree-sitter-javascript", "tree-sitter-php", "tree-sitter-python", "tree-sitter-ruby", "tree-sitter-rust", "tree-sitter-scala", "tree-sitter-typescript", "typescript", "web-tree-sitter"], "bin": { "code-stats": "bin/code-stats.js" } }, "sha512-QaMeqsxuS/C/DrSUHtnVRc9S7TT630J1ic8Hrt+Z9oQkye/isil2Tf8iC+gGVWnDhU9guO+cf6FmUXqgRa7pKQ=="],
+    "@osdlc/code-stats": ["@osdlc/code-stats@0.5.0", "", { "dependencies": { "@osdlc/cli-tool": "^0.29.0", "@osdlc/command-seam": "^0.16.3", "@osdlc/gfm-table": "^0.5.3", "@osdlc/path-guard": "^0.3.3", "@osdlc/system-model": "^0.13.0", "@osdlc/typed-gh": "^0.23.0", "@osdlc/typed-git": "^0.25.3", "ignore": "7.0.6", "picomatch": "4.0.7", "zod": "^4.6.6" }, "peerDependencies": { "tree-sitter-bash": ">=0.25.1", "tree-sitter-c": ">=0.24.1", "tree-sitter-c-sharp": ">=0.23.5", "tree-sitter-cpp": ">=0.23.4", "tree-sitter-go": ">=0.25.0", "tree-sitter-java": ">=0.23.5", "tree-sitter-javascript": ">=0.25.0", "tree-sitter-php": ">=0.24.2", "tree-sitter-python": ">=0.25.0", "tree-sitter-ruby": ">=0.23.1", "tree-sitter-rust": ">=0.24.0", "tree-sitter-scala": ">=0.24.0", "tree-sitter-typescript": ">=0.23.2", "typescript": ">=5", "web-tree-sitter": ">=0.25" }, "optionalPeers": ["tree-sitter-bash", "tree-sitter-c", "tree-sitter-c-sharp", "tree-sitter-cpp", "tree-sitter-go", "tree-sitter-java", "tree-sitter-javascript", "tree-sitter-php", "tree-sitter-python", "tree-sitter-ruby", "tree-sitter-rust", "tree-sitter-scala", "tree-sitter-typescript", "typescript", "web-tree-sitter"], "bin": { "code-stats": "bin/code-stats.js" } }, "sha512-8XW9VWfW6ZbURMrQ1gfwaSL8w7FFepBHB+SZov5IsdU13IKPyR9wo/f9yPtizvvvDyh3yndPMUzRIqI2Zqs/9g=="],
 
     "@osdlc/color": ["@osdlc/color@1.1.1", "", {}, "sha512-FLuR+coKufe2kogKomRTpy1eLyB89kEjwkDTHWhP9iLGFQwErG1c9khd/0ecwdPbNyJzsuu6Ldx4TY4PYHz/0Q=="],
 
@@ -31,7 +31,7 @@
 
     "@osdlc/intersect": ["@osdlc/intersect@0.3.1", "", { "dependencies": { "tinyglobby": "^0.2.17" } }, "sha512-K4hASUIhYToNRKBAh/74k9OBw5Q4O6hKPO032WU0LGAH244uKnBWieZIqPqWYjZ9u7X6MUf1mti8uxcIs2a8Zw=="],
 
-    "@osdlc/parley": ["@osdlc/parley@0.9.0", "", { "peerDependencies": { "@types/node": ">=22" }, "optionalPeers": ["@types/node"], "bin": { "parley": "dist/parley.js" } }, "sha512-9bCo0xsEVWfWuOW+7Vm8MWNO7ZNRdjBFtJFTRmSUi/MVTwU35X9YV11Air07E39jgvTcGHCDFEZ8iJaisV2iNQ=="],
+    "@osdlc/parley": ["@osdlc/parley@0.10.1", "", { "peerDependencies": { "@types/node": ">=22" }, "optionalPeers": ["@types/node"], "bin": { "parley": "dist/parley.js" } }, "sha512-as9z2V9JQJ2mz2vHK2oANOEPKnFu/tmq5wP+npxJxnYg4whbIdx6d1u10rZZSzRZmA52u4hn+tJiy9FbwYWjzg=="],
 
     "@osdlc/path-guard": ["@osdlc/path-guard@0.3.3", "", {}, "sha512-ai8f9NQ6/6V79NURTOKtVyRyRWorpsK4Vj8KT1w6NWOqwUVEGapZsjFC5pfBFsvsm3ldqNOv3HDfx7paTZhCOQ=="],
 
@@ -43,11 +43,11 @@
 
     "@osdlc/rule-review": ["@osdlc/rule-review@0.4.21", "", { "dependencies": { "@osdlc/agent-call": "^0.19.0", "@osdlc/cli-tool": "^0.26.0", "@osdlc/command-seam": "^0.16.0", "@osdlc/intersect": "^0.3.1", "@osdlc/path-guard": "^0.3.1", "@osdlc/typed-git": "^0.25.0", "@osdlc/ux": "^0.1.1" }, "bin": { "rule-review": "bin/rule-review.js" } }, "sha512-XkKJhBdH9V0gZqaSZZp6FnVEVzjxULNqak0GVTuofE9a8ZK8voXRIIHRk7P2XaxOGc+Sq8OqhkLTjZDRuQeqVg=="],
 
-    "@osdlc/system-model": ["@osdlc/system-model@0.12.2", "", { "dependencies": { "@osdlc/command-seam": "^0.16.3", "@osdlc/etag-write": "^0.3.2", "@osdlc/path-guard": "^0.3.3", "@osdlc/typed-git": "^0.25.3", "smol-toml": "^1.7.0", "yaml": "^2.9.0" } }, "sha512-P0U3xt8z9pAv6abmqjVVsfE5eyZ7TFZ/0NkdjakE3knkENJAowPk/V3hYJb2/pQjPOADMHmzRd4CZ8zN9pGHGw=="],
+    "@osdlc/system-model": ["@osdlc/system-model@0.13.0", "", { "dependencies": { "@osdlc/command-seam": "^0.16.3", "@osdlc/etag-write": "^0.3.2", "@osdlc/path-guard": "^0.3.3", "@osdlc/typed-git": "^0.25.3", "smol-toml": "^1.7.0", "yaml": "^2.9.0" } }, "sha512-YL1Q91OWoRaIFyvdkHAvDM5bLZd1hjSot33zgurjf8KKX3Wtn70ebQBWTGHVRXbTaBG3y8krwqIMYpU8n4jehQ=="],
 
     "@osdlc/tiered-dirs": ["@osdlc/tiered-dirs@0.5.1", "", {}, "sha512-2ohVrxIA9HRseA/M9woZU7kFkQPNOJNxC4D2dVATrUE2oGrk8ea/6/PhzKgyzkgqnEZLbB+Q7HZyQK4FKCdJNw=="],
 
-    "@osdlc/typed-gh": ["@osdlc/typed-gh@0.22.2", "", { "dependencies": { "@osdlc/command-seam": "^0.16.3", "@osdlc/result": "^0.1.1", "@osdlc/typed-git": "^0.25.3" } }, "sha512-4JYaW69u6CtZzJJ3EyvVI/kOVwf6bTu3IWWQLJJGNd9ZnbrzmHzX7wgaZyGSt5VGzZtfasVgsULjy41aZoq6Iw=="],
+    "@osdlc/typed-gh": ["@osdlc/typed-gh@0.23.0", "", { "dependencies": { "@osdlc/command-seam": "^0.16.3", "@osdlc/result": "^0.1.1", "@osdlc/typed-git": "^0.25.3" } }, "sha512-vZQHHrEM0r0PnVi/M03pGPX9wmyCPdrKBjmj2YN7/WQNRuQC6mz+t6mD8eG2fWHULzLp7RfWUedctTKdiX4Rsw=="],
 
     "@osdlc/typed-git": ["@osdlc/typed-git@0.25.3", "", { "dependencies": { "@osdlc/command-seam": "^0.16.3", "@osdlc/result": "^0.1.1", "hosted-git-info": "^10.1.1" } }, "sha512-iiNj52+luam/g86eLynp6T/yT8IcMHk8VxW70jal/hvGe74kjSzSJKCaYJn4O2lkhhCXEucVygUiIsR9k1fbOQ=="],
 
