@@ -16,7 +16,7 @@
      first_party:                # searched first
        - npm:@acme/*
        - cargo:acme-*
-     preferred:                  # outside libraries already chosen, by job
+     preferred:                  # libraries already chosen, by job
        - for: dates
          use: npm:date-fns
      guide: docs/LIBRARIES.md    # the reasons, in prose
@@ -27,8 +27,8 @@
 3. Without either, the first-party packages are those the owners publish: the scopes and prefixes
    that the repository's own manifests use, and the packages in the owners' repositories.
 
-A preferred library wins over a public one that does the same job. When a first-party library also
-does it, take the first-party one and say so.
+The library chosen for a job comes first, then first-party ones, then public ones. Name the one that a
+choice passed over.
 
 ## Libraries
 
