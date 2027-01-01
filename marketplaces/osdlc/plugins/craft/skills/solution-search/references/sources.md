@@ -12,15 +12,17 @@
 
    ```yaml
    libraries:
-     first_party:            # searched first
+     owners: [github.com/acme]   # whose repositories to search
+     first_party:                # searched first
        - npm:@acme/*
-       - crates:acme-*
-     preferred:              # outside libraries already chosen, by job
+       - cargo:acme-*
+     preferred:                  # outside libraries already chosen, by job
        - for: dates
          use: npm:date-fns
+     guide: docs/LIBRARIES.md    # the reasons, in prose
    ```
 
-   Never add the key yourself: an sdlc whose schema lacks it refuses the whole file.
+   Never add the key yourself: what a project prefers is the user's call.
 2. The agent guide (`AGENTS.md`, `CLAUDE.md`), and any library roster, standard or decision it names.
 3. Without either, the first-party packages are those the owners publish: the scopes and prefixes
    that the repository's own manifests use, and the packages in the owners' repositories.
