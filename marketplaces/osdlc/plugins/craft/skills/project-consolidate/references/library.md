@@ -7,6 +7,7 @@ language.
 
 - **Find it:** what step 1 records.
 - **Gather more:** the sources that only a library has.
+- **Owner-wide search:** the code-host queries.
 - **Twins:** how to keep them at parity.
 - **Consumers:** the PRs of step 11.
 - **Plan:** what to add to the area's plan.
@@ -19,19 +20,21 @@ repository's family registry or the sibling language folder.
 
 ## Gather more
 
-- Open issues and PRs in each owner's other repositories, once per name:
-  `gh api -X GET search/issues -f q='<name> org:<owner> is:open is:issue' -f per_page=100`, then
-  again with `is:pr`. The endpoint refuses a query with neither. Use `user:` in place of `org:` for a
-  personal account.
+- Open issues and PRs in each owner's other repositories, once per name, with the issue query under
+  [Owner-wide search](#owner-wide-search).
 - Parity: what one twin exports that another lacks, the family's conformance result, and docs that
   say the twins differ. A list of gaps is enough; /[[conformance-survey]] is the full audit.
-- Consumers: `gh api -X GET search/code -f q='<name> org:<owner>' -f per_page=100`, then the
-  manifests that depend on it, and the consumers in the library's own workspace. For each: the
+- Consumers: the code query under [Owner-wide search](#owner-wide-search), then the manifests that
+  depend on it, and the consumers in the library's own workspace. For each: the
   repository, the path, the version it pins, what it uses, and local copies or wrappers of library
   code.
 - A first public release is out of scope: /[[lib-publish-ready]] audits it.
 
 A parity gap and a broken or blocked consumer are `must` items.
+
+## Owner-wide search
+
+![[owner-search]]
 
 ## Twins
 
